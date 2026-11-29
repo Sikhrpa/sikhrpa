@@ -250,6 +250,11 @@ function loadAuthorizedImageCatalog() {
   return catalog;
 }
 
+function extractModelCodes(str) {
+  const matches = String(str || '').toLowerCase().match(/\b[a-z]{0,4}\d+[a-z0-9.-]*\b/g) || [];
+  return new Set(matches.filter(m => !/^(?:20\d{2}|100|2k|4k|1080p|20v|18|24|48)$/.test(m)));
+}
+
 function matchCatalogImage(deal, catalog) {
   const existingImg = sanitizeImageUrl(deal.image_url);
   if (existingImg) {
@@ -261,6 +266,8 @@ function matchCatalogImage(deal, catalog) {
 
   const dealBrand = String(deal.brand || '').toLowerCase().trim();
   const dealText = `${deal.brand || ''} ${deal.name || ''}`;
+  const dealCodes = extractModelCodes(deal.name);
+  const dealTokens = normalizeTokens(dealText);
   let best = null;
   let bestScore = 0;
 
@@ -272,9 +279,26 @@ function matchCatalogImage(deal, catalog) {
       (dealBrand.includes(entryBrand) || entryBrand.includes(dealBrand));
     if (!brandMatch) continue;
 
-    const { overlap, shared } = tokenOverlapScore(dealText, `${entry.brand} ${entry.name}`);
-    if (shared >= 2 && overlap >= 0.5 && overlap > bestScore) {
-      bestScore = overlap;
+    // If both deal and catalog entry specify alphanumeric model numbers (e.g. S220 vs S340, C1000 vs S2000),
+    // require at least one shared model code so we never show the wrong model's photo.
+    const entryCodes = extractModelCodes(entry.name);
+    if (dealCodes.size > 0 && entryCodes.size > 0) {
+      let codeOverlap = false;
+      for (const c of dealCodes) if (entryCodes.has(c)) codeOverlap = true;
+      if (!codeOverlap) continue;
+    }
+
+    const entryTokens = normalizeTokens(`${entry.brand} ${entry.name}`);
+    let shared = 0;
+    for (const t of dealTokens) if (entryTokens.has(t)) shared++;
+    const union = dealTokens.size + entryTokens.size - shared;
+    const jaccard = union === 0 ? 0 : shared / union;
+    const minSize = Math.min(dealTokens.size, entryTokens.size);
+    const overlap = minSize === 0 ? 0 : shared / minSize;
+
+    // Require strong model-level match (at least 3 shared tokens + >= 0.45 Jaccard, or exact >= 0.65 overlap with >= 3 shared)
+    if (shared >= 3 && (jaccard >= 0.45 || overlap >= 0.65) && jaccard > bestScore) {
+      bestScore = jaccard;
       best = entry;
     }
   }
