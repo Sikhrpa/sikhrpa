@@ -1,0 +1,9 @@
+{
+  "status": "idle",
+  "drafted_at": null,
+  "publish_after": null,
+  "published_at": null,
+  "rejected_at": null,
+  "review_window_hours": 12,
+  "payload": null
+}

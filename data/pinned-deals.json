@@ -1,0 +1,4 @@
+{
+  "notes": "Officer-pinned deals added here are always preserved at the top of data/gear-deals.json during automated weekly Friday refreshes. Set retailer_type to 'amazon' (no static sale_price/list_price) or 'direct' (verified https:// deal_url + optional sale_price/list_price).",
+  "deals": []
+}

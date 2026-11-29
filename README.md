@@ -21,6 +21,7 @@ Our mission is to provide rigorous public education on firearm safety, proper ha
 ├── trauma-safety.html           # Bilingual "Stop the Bleed" & Range Emergency Trauma Guide
 ├── range-ppe.html               # Dastar-friendly Ear & Eye Protection guide, setup builder & vetted gear links
 ├── safe-storage.html            # CA Safe Storage, Vehicle Transport Checker & Vetted Range Gear Directory
+├── gear-deals.html              # Weekly Range & Safety Gear Deals (Amazon Associates + direct brand promos)
 ├── heritage.html                # Historical & philosophical roots: Miri-Piri & Sant-Sipahi doctrine
 ├── news.html                    # Permanent archive tracking CA legislation, DOJ notices & court rulings
 ├── donate.html                  # Tax-deductible 501(c)(3) portal (Zelle, Dasvandh Network & PayPal)
@@ -45,9 +46,15 @@ Our mission is to provide rigorous public education on firearm safety, proper ha
 │   ├── news.json                # Automated California Legal Watch permanent archive
 │   ├── news-latest.json         # Lightweight (<2 KB) latest dispatch payload for index.html teaser
 │   ├── ppe-products.json        # Ear & eye PPE catalog (Amazon Associates tag + official manufacturer images)
-│   └── range-gear.json          # Safes, range bags, ammo cans, bench tools & direct-only CoTCCC IFAK catalog
+│   ├── range-gear.json          # Safes, range bags, ammo cans, bench tools & direct-only CoTCCC IFAK catalog
+│   ├── gear-deals.json          # Automated weekly Friday gear deals payload (Amazon + direct promos)
+│   ├── gear-deals-draft.json    # Staged Thursday draft awaiting 12-hour officer email approval
+│   └── pinned-deals.json        # Officer-curated pinned deals preserved across weekly automated refreshes
 ├── scripts/
 │   ├── update_news.js           # Hardened Gemini Search Grounding Legal Watch updater (dedup + URL checks)
+│   ├── update_deals.js          # Hardened Gemini Search Grounding weekly gear deals updater & compliance filter
+│   ├── publish_deals.js         # Approves, rejects, or auto-publishes staged weekly deals after 12h window
+│   ├── send_deals_preview_email.py # 12-hour advance HTML preview & approval emailer (Gmail SMTP / Resend)
 │   ├── verify_site.py           # Automated JSON/XML/HTML/JS/Tailwind/accessibility verification suite
 │   ├── apps_script_auth_upgrade.gs # Reference Google Apps Script POST auth & HMAC session token handler
 │   ├── PPE_AFFILIATE_SETUP.md   # Officer guide for Amazon Associates, AvantLink/CJ & press-kit images
@@ -55,6 +62,8 @@ Our mission is to provide rigorous public education on firearm safety, proper ha
 └── .github/
     └── workflows/
         ├── update_news.yml      # Automated bi-weekly (Tue & Fri) GitHub Actions workflow
+        ├── update_deals.yml     # Thursday 7:00 PM PT draft generator + 12h advance preview email workflow
+        ├── publish_deals.yml    # Friday 7:00 AM PT auto-publish (assumes approval if no rejection) + manual approve/reject
         └── site-check.yml       # Automated PR & main branch CI quality/security verification
 ```
 
@@ -80,6 +89,10 @@ Our mission is to provide rigorous public education on firearm safety, proper ha
 
 ### 5. Automated Bi-Weekly Legal Watch (`news.html`)
 - **AI-Powered Grounding:** Automated Tuesday & Friday GitHub Actions workflow queries Gemini with Google Search Grounding, deduplicates against recent archive entries (fuzzy headline + bill/case/bulletin matching within 14 days), verifies HTTP URL reachability, and publishes both `data/news.json` and lightweight `data/news-latest.json`.
+
+### 6. Automated Weekly Range & Safety Gear Deals (`gear-deals.html`)
+- **2-Stage 12-Hour Email Approval Pipeline:** Every Thursday at 7:00 PM PT (`.github/workflows/update_deals.yml`), Gemini Search Grounding drafts the week's deals into `data/gear-deals-draft.json` and emails a full HTML review preview (`scripts/send_deals_preview_email.py`, using `SMTP_USERNAME` & `SMTP_PASSWORD` secrets) to `tarun@sikhrpa.org`. Every Friday at 7:00 AM PT — 12 hours later — `.github/workflows/publish_deals.yml` assumes approval and publishes automatically unless rejected (or published early) via the Actions workflow or draft file.
+- **Built-in Compliance & Safety Guardrails:** Enforces Amazon Associates rules (no static dollar prices on Amazon cards; discount signals + price tiers + live Amazon links), verifies direct manufacturer/retailer URLs, blocks firearms/ammo/restricted parts, enforces direct-only routing for life-saving trauma gear, matches authorized images from SikhRPA catalogs, and preserves officer-curated picks in `data/pinned-deals.json`.
 
 ## Security & Compliance Highlights
 

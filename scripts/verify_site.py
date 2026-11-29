@@ -60,6 +60,9 @@ def main():
         "data/news-latest.json",
         "data/ppe-products.json",
         "data/range-gear.json",
+        "data/gear-deals.json",
+        "data/gear-deals-draft.json",
+        "data/pinned-deals.json",
         "data/handgun_database.json",
         "data/handgun_manifest.json",
     ]:
@@ -99,6 +102,47 @@ def main():
             check(len(direct_violations) == 0, f"{cat_file} direct_only items have no affiliate routing ({direct_violations})")
         except Exception as exc:
             check(False, f"{cat_file} validation failed: {exc}")
+
+    # Validate Weekly Gear Deals schema, Amazon Associates compliance, and trauma safety rules
+    try:
+        gd = json.load(open("data/gear-deals.json", encoding="utf-8"))
+        deals = gd.get("deals", [])
+        check(len(deals) >= 4, f"data/gear-deals.json has {len(deals)} deals")
+        gd_bad_urls = []
+        gd_amazon_price_violations = []
+        gd_trauma_violations = []
+        for d in deals:
+            rtype = d.get("retailer_type")
+            did = d.get("id")
+            for k in ("deal_url", "source_url"):
+                val = (d.get(k) or "").strip()
+                if val and not val.startswith("https://"):
+                    gd_bad_urls.append(f"{did}.{k}={val}")
+            img = (d.get("image_url") or "").strip()
+            if img and not (img.startswith("https://") or img.startswith("assets/")):
+                gd_bad_urls.append(f"{did}.image_url={img}")
+            if rtype == "direct" and not (d.get("deal_url") or "").strip().startswith("https://"):
+                gd_bad_urls.append(f"{did}.direct_missing_deal_url")
+            if rtype == "amazon" and (
+                (d.get("sale_price") or "").strip()
+                or (d.get("list_price") or "").strip()
+                or re.search(r"\$\s*\d", d.get("discount_badge") or "")
+            ):
+                gd_amazon_price_violations.append(did)
+            hay = f"{d.get('name', '')} {d.get('summary', '')}".lower()
+            if re.search(r"\b(tourniquet|quikclot|hemostatic|chest\s*seal|hyfin|ifak)\b", hay) and rtype == "amazon":
+                gd_trauma_violations.append(did)
+        check(len(gd_bad_urls) == 0, f"data/gear-deals.json URLs valid ({gd_bad_urls})")
+        check(
+            len(gd_amazon_price_violations) == 0,
+            f"data/gear-deals.json Amazon deals have no static dollar prices ({gd_amazon_price_violations})",
+        )
+        check(
+            len(gd_trauma_violations) == 0,
+            f"data/gear-deals.json trauma items are direct-only ({gd_trauma_violations})",
+        )
+    except Exception as exc:
+        check(False, f"data/gear-deals.json validation failed: {exc}")
 
     latest_size = os.path.getsize("data/news-latest.json")
     check(latest_size < 2048, f"data/news-latest.json < 2 KB ({latest_size} bytes)")
@@ -218,8 +262,14 @@ def main():
     check('<meta name="robots" content="noindex, nofollow"' in adm, "admin.html has noindex, nofollow")
     check("Math.random" not in adm and "crypto.getRandomValues" in adm, "admin.html uses CSPRNG receipt IDs")
 
-    # 8. JavaScript syntax checks (scripts/update_news.js, assets/gear-shelf.js, assets/share-tool.js + inline scripts)
-    for js_file in ["scripts/update_news.js", "assets/gear-shelf.js", "assets/share-tool.js"]:
+    # 8. JavaScript syntax checks (scripts/update_news.js, scripts/update_deals.js, scripts/publish_deals.js, assets/gear-shelf.js, assets/share-tool.js + inline scripts)
+    for js_file in [
+        "scripts/update_news.js",
+        "scripts/update_deals.js",
+        "scripts/publish_deals.js",
+        "assets/gear-shelf.js",
+        "assets/share-tool.js",
+    ]:
         js_check = subprocess.run(["node", "--check", js_file], capture_output=True, text=True)
         check(js_check.returncode == 0, f"{js_file} syntax valid ({js_check.stderr.strip()})")
 
@@ -248,12 +298,13 @@ console.log(`Validated ${count} inline scripts across ${files.length} HTML files
         f"Inline JS syntax check: {inline_res.stdout.strip() or inline_res.stderr.strip()}",
     )
 
-    # 9. Python script syntax check
-    try:
-        py_compile.compile("scripts/process_handgun_assets.py", doraise=True)
-        check(True, "scripts/process_handgun_assets.py compiles cleanly")
-    except Exception as exc:
-        check(False, f"scripts/process_handgun_assets.py syntax error: {exc}")
+    # 9. Python script syntax checks
+    for py_file in ["scripts/process_handgun_assets.py", "scripts/send_deals_preview_email.py"]:
+        try:
+            py_compile.compile(py_file, doraise=True)
+            check(True, f"{py_file} compiles cleanly")
+        except Exception as exc:
+            check(False, f"{py_file} syntax error: {exc}")
 
     if errors:
         print(f"\nVerification failed with {len(errors)} error(s).", file=sys.stderr)

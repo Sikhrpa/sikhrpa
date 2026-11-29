@@ -1,0 +1,77 @@
+name: Weekly Gear Deals — Approve, Reject or Auto-Publish
+
+on:
+  schedule:
+    # Primary: Friday at 7:00 AM PDT / 6:00 AM PST (12 hours after Thursday 7:00 PM PT draft email)
+    - cron: '0 14 * * 5'
+    # Safety follow-ups in case a manual draft was triggered later
+    - cron: '0 20 * * 5'
+    - cron: '0 2 * * 6'
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "Choose whether to publish immediately, reject this week's draft, or check the 12h timer"
+        required: true
+        default: "publish_now"
+        type: choice
+        options:
+          - publish_now
+          - reject
+          - auto_publish_if_due
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weekly-gear-deals
+  cancel-in-progress: false
+
+jobs:
+  publish-or-reject:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Process Weekly Gear Deals Draft
+        run: |
+          ACTION="${{ github.event_name == 'schedule' && 'auto_publish_if_due' || inputs.action }}"
+          case "$ACTION" in
+            publish_now)
+              node scripts/publish_deals.js --force
+              ;;
+            reject)
+              node scripts/publish_deals.js --reject
+              ;;
+            auto_publish_if_due)
+              node scripts/publish_deals.js --if-due
+              ;;
+            *)
+              echo "Unknown action: $ACTION"
+              exit 1
+              ;;
+          esac
+
+      - name: Commit and push changes if updated
+        run: |
+          git config --global user.name "SikhRPA Deals Bot"
+          git config --global user.email "bot@sikhrpa.org"
+          git add data/gear-deals.json data/gear-deals-draft.json
+          if git diff --staged --quiet; then
+            echo "No publish/reject changes to commit."
+          else
+            ACTION="${{ github.event_name == 'schedule' && 'auto_publish_if_due' || inputs.action }}"
+            if [ "$ACTION" = "reject" ]; then
+              git commit -m "Reject Weekly Gear Deals Draft [skip ci]"
+            else
+              git commit -m "Publish Approved Weekly Gear Deals [skip ci]"
+            fi
+            git push
+          fi

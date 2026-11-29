@@ -1,0 +1,104 @@
+name: Weekly Gear Deals — Draft & 12h Approval Email
+
+on:
+  schedule:
+    # Every Thursday at 7:00 PM PDT / 6:00 PM PST (12 hours before Friday 7:00 AM PT auto-publish)
+    - cron: '0 2 * * 5'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Run mode"
+        required: true
+        default: "draft_and_email"
+        type: choice
+        options:
+          - draft_and_email
+          - publish_immediately
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weekly-gear-deals
+  cancel-in-progress: false
+
+jobs:
+  draft-deals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Generate Weekly Gear Deals with Gemini Search Grounding
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          MODE="${{ github.event_name == 'schedule' && 'draft_and_email' || inputs.mode }}"
+          if [ "$MODE" = "publish_immediately" ]; then
+            node scripts/update_deals.js
+          else
+            node scripts/update_deals.js --draft --review-hours 12
+          fi
+
+      - name: Validate generated deals payload
+        run: |
+          MODE="${{ github.event_name == 'schedule' && 'draft_and_email' || inputs.mode }}"
+          TARGET_FILE="data/gear-deals-draft.json"
+          if [ "$MODE" = "publish_immediately" ]; then
+            TARGET_FILE="data/gear-deals.json"
+          fi
+          node -e "
+            const fs = require('fs');
+            const raw = JSON.parse(fs.readFileSync('${TARGET_FILE}', 'utf8'));
+            const data = raw.payload ? raw.payload : raw;
+            if (!Array.isArray(data.deals) || data.deals.length < 4) {
+              throw new Error('${TARGET_FILE} has fewer than 4 deals');
+            }
+            for (const d of data.deals) {
+              if (d.retailer_type === 'amazon' && (d.sale_price || d.list_price)) {
+                throw new Error('Amazon deal must not include static dollar prices: ' + d.id);
+              }
+            }
+            console.log('Validated ' + data.deals.length + ' weekly gear deals in ${TARGET_FILE}.');
+          "
+
+      - name: Commit and push draft (or immediate update)
+        run: |
+          git config --global user.name "SikhRPA Deals Bot"
+          git config --global user.email "bot@sikhrpa.org"
+          git add data/gear-deals-draft.json data/gear-deals.json
+          if git diff --staged --quiet; then
+            echo "No changes detected in gear deals files."
+          else
+            MODE="${{ github.event_name == 'schedule' && 'draft_and_email' || inputs.mode }}"
+            if [ "$MODE" = "publish_immediately" ]; then
+              git commit -m "Weekly Gear Deals Update (Immediate Publish) [skip ci]"
+            else
+              git commit -m "Stage Weekly Gear Deals Draft (12h Review Window) [skip ci]"
+            fi
+            git push
+          fi
+
+      - name: Send 12-Hour Advance Approval Email
+        if: ${{ github.event_name == 'schedule' || inputs.mode != 'publish_immediately' }}
+        env:
+          SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          SMTP_HOST: ${{ vars.SMTP_HOST || 'smtp.gmail.com' }}
+          SMTP_PORT: ${{ vars.SMTP_PORT || '465' }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          RESEND_FROM: ${{ vars.RESEND_FROM || '' }}
+          PREVIEW_TO_EMAIL: ${{ vars.PREVIEW_TO_EMAIL || 'tarun@sikhrpa.org' }}
+        run: python3 scripts/send_deals_preview_email.py
