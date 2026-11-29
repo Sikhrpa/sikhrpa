@@ -44,7 +44,9 @@
       "amazon_asin": "",
       "amazon_search_query": "eufy Security Smart Lock C220 Fingerprint Keyless Wi-Fi Deadbolt",
       "image_url": "assets/deals/eufy-smart-lock-c220.jpg",
-      "image_credit": "Image: eufy Security"
+      "image_credit": "Image: eufy Security",
+      "sale_price": "$79.99",
+      "list_price": "$169.99"
     },
     {
       "id": "reolink-argus-pt-ultra",
@@ -60,7 +62,9 @@
       "amazon_asin": "",
       "amazon_search_query": "Reolink Argus PT Ultra 4K Solar Security Camera with Solar Panel",
       "image_url": "assets/deals/reolink-argus-pt-ultra.jpg",
-      "image_credit": "Image: Reolink"
+      "image_credit": "Image: Reolink",
+      "sale_price": "$99.00",
+      "list_price": "$166.00"
     },
     {
       "id": "shes-birdie-3",
@@ -76,7 +80,9 @@
       "amazon_asin": "",
       "amazon_search_query": "She's Birdie Personal Safety Alarm Loud Siren Strobe Light Keychain",
       "image_url": "assets/deals/shes-birdie-3.jpg",
-      "image_credit": "Image: She's Birdie"
+      "image_credit": "Image: She's Birdie",
+      "sale_price": "$22.00",
+      "list_price": "$30.00"
     },
     {
       "id": "anker-solix-s2000",
@@ -92,7 +98,9 @@
       "amazon_asin": "",
       "amazon_search_query": "Anker SOLIX S2000 Portable Power Station 2010Wh",
       "image_url": "assets/deals/anker-solix-s2000.jpg",
-      "image_credit": "Image: Anker SOLIX"
+      "image_credit": "Image: Anker SOLIX",
+      "sale_price": "$649.97",
+      "list_price": "$1,199.00"
     },
     {
       "id": "bluetti-elite-100-mini",
@@ -108,7 +116,9 @@
       "amazon_asin": "",
       "amazon_search_query": "BLUETTI Elite 100 Mini Portable Power Station 1004Wh",
       "image_url": "assets/deals/bluetti-elite-100-mini.jpg",
-      "image_credit": "Image: BLUETTI"
+      "image_credit": "Image: BLUETTI",
+      "sale_price": "$379.99",
+      "list_price": "$799.00"
     },
     {
       "id": "blink-mini-2k-plus",
@@ -124,7 +134,9 @@
       "amazon_asin": "B0F3BC8661",
       "amazon_search_query": "Blink Mini 2K+ Plug-In Indoor Security Camera White",
       "image_url": "assets/deals/blink-mini-2k-plus.jpg",
-      "image_credit": "Image: Blink"
+      "image_credit": "Image: Blink",
+      "sale_price": "$15.99",
+      "list_price": "$39.99"
     },
     {
       "id": "reolink-duo-3-poe",
@@ -140,7 +152,9 @@
       "amazon_asin": "",
       "amazon_search_query": "Reolink Duo 3 PoE 16MP Dual-Lens 180 Security Camera",
       "image_url": "assets/deals/reolink-duo-3-poe.jpg",
-      "image_credit": "Image: Reolink"
+      "image_credit": "Image: Reolink",
+      "sale_price": "$137.99",
+      "list_price": "$229.99"
     },
     {
       "id": "eufy-familock-e34",
@@ -156,7 +170,8 @@
       "amazon_asin": "",
       "amazon_search_query": "eufy Security FamiLock E34 Palm Vein Wi-Fi Smart Lock",
       "image_url": "assets/deals/eufy-familock-e34.jpg",
-      "image_credit": "Image: eufy Security"
+      "image_credit": "Image: eufy Security",
+      "sale_price": "$179.99"
     },
     {
       "id": "dewalt-20v-tire-inflator",
@@ -172,7 +187,9 @@
       "amazon_asin": "",
       "amazon_search_query": "DEWALT 20V MAX Tire Inflator DCC020IB",
       "image_url": "assets/deals/dewalt-20v-tire-inflator.jpg",
-      "image_credit": "Image: DEWALT"
+      "image_credit": "Image: DEWALT",
+      "sale_price": "$79.99",
+      "list_price": "$109.99"
     },
     {
       "id": "dewalt-20v-impact-driver",
@@ -188,7 +205,9 @@
       "amazon_asin": "",
       "amazon_search_query": "DEWALT 20V MAX Brushless Impact Driver Kit DCF840D1",
       "image_url": "assets/deals/dewalt-20v-impact-driver.jpg",
-      "image_credit": "Image: DEWALT"
+      "image_credit": "Image: DEWALT",
+      "sale_price": "$98.99",
+      "list_price": "$179.00"
     },
     {
       "id": "olight-iultra-keychain",
@@ -204,7 +223,9 @@
       "amazon_asin": "",
       "amazon_search_query": "Olight iUltra OAL Keychain Flashlight USB-C 80 Lumens",
       "image_url": "assets/deals/olight-iultra-keychain.jpg",
-      "image_credit": "Image: Olight"
+      "image_credit": "Image: Olight",
+      "sale_price": "$24.00",
+      "list_price": "$30.00"
     },
     {
       "id": "kansept-flank-fixed-blade",
@@ -220,7 +241,9 @@
       "amazon_asin": "",
       "amazon_search_query": "Kansept Flank G006A3 Fixed Blade Knife D2 Micarta",
       "image_url": "assets/deals/kansept-flank-fixed-blade.jpg",
-      "image_credit": "Image: Kansept"
+      "image_credit": "Image: Kansept",
+      "sale_price": "$34.99",
+      "list_price": "$49.89"
     },
     {
       "id": "kansept-korvid-v",
@@ -236,7 +259,9 @@
       "amazon_asin": "",
       "amazon_search_query": "Kansept Korvid V TE2030V7 Folding Knife Carbon Fiber D2",
       "image_url": "assets/deals/kansept-korvid-v.jpg",
-      "image_credit": "Image: Kansept"
+      "image_credit": "Image: Kansept",
+      "sale_price": "$39.99",
+      "list_price": "$59.89"
     },
     {
       "id": "kansept-prymate-titanium",
@@ -252,7 +277,9 @@
       "amazon_asin": "",
       "amazon_search_query": "Kansept PryMate G008A4 Titanium Pry Bar Multitool",
       "image_url": "assets/deals/kansept-prymate-titanium.jpg",
-      "image_credit": "Image: Kansept"
+      "image_credit": "Image: Kansept",
+      "sale_price": "$34.86",
+      "list_price": "$43.58"
     },
     {
       "id": "noco-boost-gb40",
@@ -268,7 +295,9 @@
       "amazon_asin": "B015TKUPIC",
       "amazon_search_query": "NOCO Boost Plus GB40 1000A UltraSafe Car Battery Jump Starter",
       "image_url": "assets/deals/noco-boost-gb40.jpg",
-      "image_credit": "Image: NOCO"
+      "image_credit": "Image: NOCO",
+      "sale_price": "$49.98",
+      "list_price": "$99.95"
     },
     {
       "id": "howard-leight-impact-sport",
@@ -284,7 +313,9 @@
       "amazon_asin": "B001T7QJ9O",
       "amazon_search_query": "Howard Leight Impact Sport Electronic Shooting Earmuff OD Green R-01526",
       "image_url": "assets/deals/howard-leight-impact-sport.jpg",
-      "image_credit": "Image: Howard Leight"
+      "image_credit": "Image: Howard Leight",
+      "sale_price": "$37.77",
+      "list_price": "$61.99"
     },
     {
       "id": "wheeler-100pc-screwdriver",
@@ -300,7 +331,9 @@
       "amazon_asin": "",
       "amazon_search_query": "Wheeler 100-Piece Professional Screwdriver Set 4001003",
       "image_url": "assets/deals/wheeler-100pc-screwdriver.jpg",
-      "image_credit": "Image: Wheeler"
+      "image_credit": "Image: Wheeler",
+      "sale_price": "$49.31",
+      "list_price": "$64.35"
     },
     {
       "id": "walkers-razor-slim",
@@ -316,7 +349,9 @@
       "amazon_asin": "",
       "amazon_search_query": "Walker's Razor Slim Electronic Muff Sage Green",
       "image_url": "assets/deals/walkers-razor-slim.jpg",
-      "image_credit": "Image: Walker's"
+      "image_credit": "Image: Walker's",
+      "sale_price": "$37.30",
+      "list_price": "$52.09"
     },
     {
       "id": "wheeler-xl-fat-wrench",
@@ -332,7 +367,9 @@
       "amazon_asin": "",
       "amazon_search_query": "Wheeler XL FAT Wrench Torque Driver Crowfoot Set 1196191",
       "image_url": "assets/deals/wheeler-xl-fat-wrench.jpg",
-      "image_credit": "Image: Wheeler"
+      "image_credit": "Image: Wheeler",
+      "sale_price": "$117.57",
+      "list_price": "$135.19"
     },
     {
       "id": "mechanix-original-gloves",
@@ -348,7 +385,9 @@
       "amazon_asin": "",
       "amazon_search_query": "Mechanix Wear Original Tactical Work Gloves MultiCam",
       "image_url": "assets/deals/mechanix-original-gloves.jpg",
-      "image_credit": "Image: Mechanix Wear"
+      "image_credit": "Image: Mechanix Wear",
+      "sale_price": "$19.99",
+      "list_price": "$24.99"
     },
     {
       "id": "cold-steel-recon-tanto",
@@ -364,7 +403,8 @@
       "amazon_asin": "",
       "amazon_search_query": "Cold Steel Recon Tanto 7 inch Fixed Blade SK-5 49LRT",
       "image_url": "assets/deals/cold-steel-recon-tanto.jpg",
-      "image_credit": "Image: Cold Steel"
+      "image_credit": "Image: Cold Steel",
+      "sale_price": "$41.00"
     },
     {
       "id": "ecoflow-delta-3-classic",
@@ -380,7 +420,9 @@
       "amazon_asin": "",
       "amazon_search_query": "EcoFlow DELTA 3 Classic 1024Wh Portable Power Station",
       "image_url": "assets/deals/ecoflow-delta-3-classic.jpg",
-      "image_credit": "Image: EcoFlow"
+      "image_credit": "Image: EcoFlow",
+      "sale_price": "$349.98",
+      "list_price": "$559.00"
     },
     {
       "id": "noco-boost-gbx155",
@@ -396,7 +438,9 @@
       "amazon_asin": "",
       "amazon_search_query": "NOCO Boost X GBX155 4250A 12V UltraSafe Portable Lithium Jump Starter",
       "image_url": "assets/deals/noco-boost-gbx155.jpg",
-      "image_credit": "Image: NOCO"
+      "image_credit": "Image: NOCO",
+      "sale_price": "$295.96",
+      "list_price": "$369.95"
     },
     {
       "id": "olight-pl-mini-2",
@@ -412,7 +456,9 @@
       "amazon_asin": "B07MS7G7RZ",
       "amazon_search_query": "OLIGHT PL-Mini 2 Valkyrie 600 lumens",
       "image_url": "assets/deals/olight-pl-mini-2.jpg",
-      "image_credit": "Image: Olight"
+      "image_credit": "Image: Olight",
+      "sale_price": "$47.99",
+      "list_price": "$79.99"
     },
     {
       "id": "eufy-doorbell-e340",
@@ -428,7 +474,9 @@
       "amazon_asin": "B0CD7NT4Y9",
       "amazon_search_query": "eufy Security Video Doorbell E340 dual camera",
       "image_url": "assets/deals/eufy-doorbell-e340.jpg",
-      "image_credit": "Image: eufy Security"
+      "image_credit": "Image: eufy Security",
+      "sale_price": "$99.99",
+      "list_price": "$169.99"
     },
     {
       "id": "osight-se-rmsc",
@@ -444,7 +492,9 @@
       "amazon_asin": "B0FV8PM98L",
       "amazon_search_query": "OSIGHT SE enclosed RMSc reflex sight",
       "image_url": "https://cdn.olightstore.com/image/se-gn-a8txty-1-lgsrmf.jpg",
-      "image_credit": "Image: OSIGHT / Olight"
+      "image_credit": "Image: OSIGHT / Olight",
+      "sale_price": "$159.99",
+      "list_price": "$199.99"
     },
     {
       "id": "atfixm-aclip-flashlight",
@@ -460,7 +510,9 @@
       "amazon_asin": "B0HDN2XJTZ",
       "amazon_search_query": "ATFIXM AClip Rechargeable EDC Clip on Flashlight Dark Gray",
       "image_url": "assets/deals/atfixm-aclip.jpg",
-      "image_credit": "Image: ATFIXM"
+      "image_credit": "Image: ATFIXM",
+      "sale_price": "$12.34",
+      "list_price": "$24.68"
     },
     {
       "id": "ring-doorbell-2k",
@@ -476,7 +528,9 @@
       "amazon_asin": "",
       "amazon_search_query": "Ring Battery Doorbell 2K 2026 release",
       "image_url": "assets/deals/ring-doorbell-2k.jpg",
-      "image_credit": "Image: Ring"
+      "image_credit": "Image: Ring",
+      "sale_price": "$38.99",
+      "list_price": "$99.99"
     },
     {
       "id": "ultraloq-bolt-fingerprint",
@@ -492,7 +546,9 @@
       "amazon_asin": "",
       "amazon_search_query": "Ultraloq Bolt Fingerprint Wi-Fi Smart Lock",
       "image_url": "assets/deals/ultraloq-bolt-fingerprint.jpg",
-      "image_credit": "Image: Ultraloq"
+      "image_credit": "Image: Ultraloq",
+      "sale_price": "$119.99",
+      "list_price": "$199.99"
     },
     {
       "id": "ring-floodlight-2k",
@@ -508,7 +564,9 @@
       "amazon_asin": "",
       "amazon_search_query": "Ring Floodlight Cam 2K Wired",
       "image_url": "assets/deals/ring-floodlight-2k.jpg",
-      "image_credit": "Image: Ring"
+      "image_credit": "Image: Ring",
+      "sale_price": "$98.99",
+      "list_price": "$199.99"
     },
     {
       "id": "eufy-solocam-s340",
@@ -524,7 +582,9 @@
       "amazon_asin": "",
       "amazon_search_query": "eufy SoloCam S340 Wireless Outdoor Security Camera",
       "image_url": "assets/deals/eufy-solocam-s340.jpg",
-      "image_credit": "Image: eufy Security"
+      "image_credit": "Image: eufy Security",
+      "sale_price": "$109.99",
+      "list_price": "$219.99"
     },
     {
       "id": "eufycam-s330-4kit",
@@ -540,7 +600,9 @@
       "amazon_asin": "",
       "amazon_search_query": "eufyCam 3 S330 4-Cam Kit HomeBase 3",
       "image_url": "assets/deals/eufycam-s330-4kit.jpg",
-      "image_credit": "Image: eufy Security"
+      "image_credit": "Image: eufy Security",
+      "sale_price": "$399.99",
+      "list_price": "$699.99"
     },
     {
       "id": "blink-outdoor-4-3cam",
@@ -556,7 +618,9 @@
       "amazon_asin": "",
       "amazon_search_query": "Blink Outdoor 4 3-Camera System Sync Module",
       "image_url": "assets/deals/blink-outdoor-4-3cam.jpg",
-      "image_credit": "Image: Blink"
+      "image_credit": "Image: Blink",
+      "sale_price": "$65.99",
+      "list_price": "$259.98"
     },
     {
       "id": "arlo-pan-tilt-2k",
@@ -572,7 +636,9 @@
       "amazon_asin": "",
       "amazon_search_query": "Arlo Essential Pan Tilt Indoor Camera 2K",
       "image_url": "assets/deals/arlo-pan-tilt-2k.jpg",
-      "image_credit": "Image: Arlo"
+      "image_credit": "Image: Arlo",
+      "sale_price": "$18.99",
+      "list_price": "$49.99"
     },
     {
       "id": "apple-airtag-gen2",
@@ -588,7 +654,9 @@
       "amazon_asin": "",
       "amazon_search_query": "Apple AirTag 2nd Generation",
       "image_url": "assets/deals/apple-airtag-gen2.jpg",
-      "image_credit": "Image: Apple"
+      "image_credit": "Image: Apple",
+      "sale_price": "$18.00",
+      "list_price": "$29.00"
     },
     {
       "id": "streamlight-microstream-usb",
@@ -604,7 +672,8 @@
       "amazon_asin": "",
       "amazon_search_query": "Streamlight 66608 MicroStream USB Coyote",
       "image_url": "assets/deals/streamlight-microstream-usb.jpg",
-      "image_credit": "Image: Streamlight"
+      "image_credit": "Image: Streamlight",
+      "sale_price": "$25.17"
     },
     {
       "id": "olight-imini-2",
@@ -620,7 +689,9 @@
       "amazon_asin": "",
       "amazon_search_query": "Olight Imini 2 EDC Rechargeable Keychain Flashlight",
       "image_url": "assets/deals/olight-imini-2.jpg",
-      "image_credit": "Image: Olight"
+      "image_credit": "Image: Olight",
+      "sale_price": "$11.99",
+      "list_price": "$19.99"
     },
     {
       "id": "olight-baton-ultra",
@@ -668,7 +739,9 @@
       "amazon_asin": "",
       "amazon_search_query": "Leatherman Wave Plus multitool",
       "image_url": "assets/deals/leatherman-wave-plus.jpg",
-      "image_credit": "Image: Leatherman"
+      "image_credit": "Image: Leatherman",
+      "sale_price": "$103.96",
+      "list_price": "$129.95"
     },
     {
       "id": "leatherman-skeletool-cx",
@@ -684,7 +757,9 @@
       "amazon_asin": "",
       "amazon_search_query": "Leatherman Skeletool CX multitool",
       "image_url": "assets/deals/leatherman-skeletool-cx.jpg",
-      "image_credit": "Image: Leatherman"
+      "image_credit": "Image: Leatherman",
+      "sale_price": "$79.96",
+      "list_price": "$99.95"
     },
     {
       "id": "roxon-spark-cm1349",
@@ -716,7 +791,9 @@
       "amazon_asin": "",
       "amazon_search_query": "DEWALT 20V Max cordless drill impact driver combo kit",
       "image_url": "assets/deals/dewalt-20v-drill-impact.jpg",
-      "image_credit": "Image: DEWALT"
+      "image_credit": "Image: DEWALT",
+      "sale_price": "$129.00",
+      "list_price": "$239.00"
     },
     {
       "id": "gooloo-a5-jump-starter",
@@ -748,7 +825,9 @@
       "amazon_asin": "",
       "amazon_search_query": "Energizer AA AAA 48 pack batteries",
       "image_url": "assets/deals/energizer-48-pack.jpg",
-      "image_credit": "Image: Energizer"
+      "image_credit": "Image: Energizer",
+      "sale_price": "$21.00",
+      "list_price": "$37.99"
     },
     {
       "id": "magpul-patrol-glove-2",
@@ -860,7 +939,9 @@
       "amazon_asin": "",
       "amazon_search_query": "Apple AirPods Pro 3",
       "image_url": "assets/deals/airpods-pro-3.jpg",
-      "image_credit": "Image: Apple"
+      "image_credit": "Image: Apple",
+      "sale_price": "$149.00",
+      "list_price": "$249.00"
     },
     {
       "id": "sony-wh1000xm6",
@@ -876,7 +957,9 @@
       "amazon_asin": "",
       "amazon_search_query": "Sony WH-1000XM6 headphones",
       "image_url": "assets/deals/sony-wh1000xm6.jpg",
-      "image_credit": "Image: Sony"
+      "image_credit": "Image: Sony",
+      "sale_price": "$348.00",
+      "list_price": "$467.99"
     },
     {
       "id": "kindle-paperwhite-2026",
@@ -892,7 +975,9 @@
       "amazon_asin": "",
       "amazon_search_query": "Amazon Kindle Paperwhite",
       "image_url": "assets/deals/kindle-paperwhite-2026.jpg",
-      "image_credit": "Image: Amazon"
+      "image_credit": "Image: Amazon",
+      "sale_price": "$129.99",
+      "list_price": "$199.99"
     },
     {
       "id": "yeti-roadie-15",

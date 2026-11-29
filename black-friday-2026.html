@@ -507,6 +507,30 @@
         title.textContent = deal.name;
         top.appendChild(title);
 
+        if (deal.sale_price) {
+          const priceRow = document.createElement('div');
+          priceRow.className = 'flex flex-wrap items-baseline gap-2 mt-2';
+
+          const saleEl = document.createElement('span');
+          saleEl.className = 'text-xl font-black text-slate-950 tracking-tight';
+          saleEl.textContent = deal.sale_price;
+          priceRow.appendChild(saleEl);
+
+          if (deal.list_price) {
+            const listEl = document.createElement('span');
+            listEl.className = 'text-xs font-semibold text-slate-400 line-through';
+            listEl.textContent = deal.list_price;
+            priceRow.appendChild(listEl);
+          }
+
+          const noteEl = document.createElement('span');
+          noteEl.className = 'text-[10px] font-medium text-slate-500';
+          noteEl.textContent = 'as of Nov 28 (subject to change)';
+          priceRow.appendChild(noteEl);
+
+          top.appendChild(priceRow);
+        }
+
         if (deal.verified_note) {
           const ver = document.createElement('div');
           ver.className = 'inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md mt-2';
