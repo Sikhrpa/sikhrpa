@@ -1,6 +1,6 @@
 {
-  "last_updated": "2026-11-28T08:18:20.800Z",
-  "updated_formatted": "November 28, 2026 • 12:18 AM PST",
+  "last_updated": "2026-12-02T12:39:14.208Z",
+  "updated_formatted": "December 2, 2026 • 4:39 AM PST",
   "items": [
     {
       "id": "daily-journal-scotus-firearms-california-limits",
@@ -66,6 +66,19 @@
       "community_takeaway": "California's Roberti-Roos Assault Weapons Control Act remains strictly enforced statewide; owners must ensure centerfire semiautomatic rifles comply with all featureless or fixed-magazine statutory requirements.",
       "source_name": "California Department of Justice",
       "source_url": "https://oag.ca.gov/news/press-releases/attorney-general-bonta-states-must-have-ability-protect-residents-assault-rifles"
+    },
+    {
+      "id": "ca-supreme-court-people-v-ball-brandishing-standard",
+      "date": "2026-10-26",
+      "category": "Court Ruling",
+      "badge_status": "Active",
+      "badge_color": "emerald",
+      "headline": "California Supreme Court Clarifies Firearm Brandishing Law Requiring Proof of Objective Fear Rather Than Actual Victim Fear",
+      "statute_or_case": "People v. Ball, No. S292969; Cal. Penal Code § 417.3",
+      "summary": "The Supreme Court of California unanimously held that securing a felony conviction for brandishing a firearm at a motor vehicle occupant under Penal Code § 417.3 requires proof of only objective fear, not subjective fear. The justices determined that prosecutors need only demonstrate that displaying a weapon in a vehicle context would cause a reasonable person to fear bodily harm, regardless of whether the specific motorist actually felt frightened.",
+      "community_takeaway": "Concealed carry permit holders and armed citizens must practice rigorous emotional control and de-escalation during traffic disputes, as displaying or revealing a firearm in a threatening manner toward another vehicle constitutes an immediate felony even if the other driver shows no outward fear.",
+      "source_name": "Supreme Court of California",
+      "source_url": "https://newsroom.courts.ca.gov/news/actual-fear-not-required-felony-brandishing-conviction-california-supreme-court-rules"
     },
     {
       "id": "ninth-circuit-richards-v-newsom-en-banc-briefing",
