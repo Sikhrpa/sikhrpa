@@ -1,7 +1,33 @@
 {
-  "last_updated": "2026-12-02T12:39:14.208Z",
-  "updated_formatted": "December 2, 2026 • 4:39 AM PST",
+  "last_updated": "2026-12-05T08:15:02.024Z",
+  "updated_formatted": "December 5, 2026 • 12:15 AM PST",
   "items": [
+    {
+      "id": "supreme-court-oral-arguments-assault-weapons-ban",
+      "date": "2026-12-03",
+      "category": "State News",
+      "badge_status": "Pending Review",
+      "badge_color": "blue",
+      "headline": "U.S. Supreme Court Appears Divided During Oral Arguments on Semiautomatic Rifle Bans",
+      "statute_or_case": "Cal. Penal Code § 30515; Viramontes v. Cook County & Grant v. Higgins",
+      "summary": "The Sun-Reporter reported that the U.S. Supreme Court heard oral arguments on December 2, 2026, regarding state prohibitions on AR-15 rifles, with justices sharply questioning historical analogs and common-use doctrines. The impending decision will directly control the constitutionality of California's Roberti-Roos Assault Weapons Control Act, which currently remains stayed pending the outcome.",
+      "community_takeaway": "First-time buyers and owners must keep semiautomatic centerfire rifles in strict compliance with current California featureless or fixed-magazine configurations, as no changes to state law occur until the Supreme Court issues a final mandate.",
+      "source_name": "The Sun-Reporter",
+      "source_url": "https://thesunreporter.com/supreme-court-appears-divided-on-assault-weapons-bans-with-california-watching/"
+    },
+    {
+      "id": "san-diego-county-annual-gun-violence-reduction-report",
+      "date": "2026-11-24",
+      "category": "Community Safety",
+      "badge_status": "Active",
+      "badge_color": "emerald",
+      "headline": "San Diego County Report Documents Significant Reductions in Gun Violence and Ghost Gun Seizures",
+      "statute_or_case": "San Diego County Gun Violence Reduction Workplan; Cal. Penal Code § 29800 et seq.",
+      "summary": "San Diego County News Center reported the release of the county's Annual Gun Violence Report, showing significant regional declines in firearm homicides and untraceable ghost gun recoveries. County officials highlighted coordinated initiatives between law enforcement, healthcare providers, and community violence intervention task forces as key drivers of the decline.",
+      "community_takeaway": "Families should review home safety protocols and utilize county gun-lock distribution programs to ensure all household firearms are locked in certified security containers away from unauthorized persons.",
+      "source_name": "San Diego County News Center",
+      "source_url": "https://www.countynewscenter.com/report-shows-significant-reductions-in-gun-violence-across-the-county/"
+    },
     {
       "id": "daily-journal-scotus-firearms-california-limits",
       "date": "2026-11-24",
@@ -27,6 +53,19 @@
       "community_takeaway": "Permit holders should understand that issuing authorities cannot revoke or deny CCW licenses based solely on lawful group affiliations or unguided subjective criteria under post-Bruen standards.",
       "source_name": "U.S. Court of Appeals for the Ninth Circuit",
       "source_url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/20/25-291.pdf"
+    },
+    {
+      "id": "california-less-lethal-pepper-projectile-launcher-suit",
+      "date": "2026-11-18",
+      "category": "State News",
+      "badge_status": "Stayed / Enjoined",
+      "badge_color": "amber",
+      "headline": "Legal Analysis Highlights Second Amendment Lawsuit Challenging California Pepper Projectile Launcher Ban",
+      "statute_or_case": "Schiller v. Bonta, No. 3:25-cv-02482 (S.D. Cal.); Cal. Penal Code §§ 17240, 22810",
+      "summary": "Michel & Associates detailed recent federal district court proceedings in Schiller v. Bonta, where a Second Amendment challenge against California's ban on compressed-gas pepper projectile launchers was stayed pending U.S. Supreme Court review of modern defensive arms. The litigation challenges California statutes that permit traditional aerosol pepper spray but classify projectile launchers as prohibited tear gas weapons.",
+      "community_takeaway": "Californians evaluating non-lethal self-defense options must continue to avoid purchasing or possessing compressed-gas pepper projectile launchers, as state law continues to categorize them as prohibited weapons.",
+      "source_name": "Michel & Associates Law",
+      "source_url": "https://michellawyers.com/are-less-lethal-weapons-arms-californias-pepper-projectile-ban-awaits-a-supreme-court-ruling/"
     },
     {
       "id": "mynewsla-doj-lawsuit-glendale-excessive-ccw-fees",
@@ -66,6 +105,19 @@
       "community_takeaway": "California's Roberti-Roos Assault Weapons Control Act remains strictly enforced statewide; owners must ensure centerfire semiautomatic rifles comply with all featureless or fixed-magazine statutory requirements.",
       "source_name": "California Department of Justice",
       "source_url": "https://oag.ca.gov/news/press-releases/attorney-general-bonta-states-must-have-ability-protect-residents-assault-rifles"
+    },
+    {
+      "id": "ca-doj-bulletin-firearms-polling-locations",
+      "date": "2026-10-26",
+      "category": "CA DOJ Notice",
+      "badge_status": "Regulatory Notice",
+      "badge_color": "purple",
+      "headline": "CA DOJ Issues Advisory to Law Enforcement on Firearm Prohibitions at Polling Locations",
+      "statute_or_case": "Information Bulletin No. 2026-DLE-20; Cal. Penal Code §§ 171b, 626.9",
+      "summary": "The California Department of Justice Division of Law Enforcement published Information Bulletin No. 2026-DLE-20 advising criminal justice agencies statewide on the strict enforcement of statutory firearm bans at election sites. The bulletin instructs law enforcement officers on sensitive-place restrictions prohibiting weapons at polling centers, ballot drop boxes, and counting facilities to prevent voter intimidation.",
+      "community_takeaway": "Concealed carry license holders and lawful gun owners must ensure firearms are not brought into any voting station, drop-off location, or election administration building, where carrying remains strictly illegal under California law.",
+      "source_name": "CA DOJ Bureau of Firearms",
+      "source_url": "https://oag.ca.gov/system/files/media/2026-dle-20.pdf"
     },
     {
       "id": "ca-supreme-court-people-v-ball-brandishing-standard",

@@ -1,20 +1,20 @@
 {
-  "last_updated": "2026-12-02T12:39:14.208Z",
-  "updated_formatted": "December 2, 2026 • 4:39 AM PST",
-  "total_count": 46,
+  "last_updated": "2026-12-05T08:15:02.024Z",
+  "updated_formatted": "December 5, 2026 • 12:15 AM PST",
+  "total_count": 50,
   "items": [
     {
-      "id": "daily-journal-scotus-firearms-california-limits",
-      "date": "2026-11-24",
+      "id": "supreme-court-oral-arguments-assault-weapons-ban",
+      "date": "2026-12-03",
       "category": "State News",
       "badge_status": "Pending Review",
-      "badge_color": "amber",
-      "headline": "Daily Journal Analyzes How Imminent Supreme Court Rulings Could Reshape California Assault Weapons Ban",
-      "statute_or_case": "Cal. Penal Code § 30515; Khaya v. Cook County, No. 25-238",
-      "summary": "The Daily Journal reports that pending U.S. Supreme Court arguments over municipal AR-15 bans will set binding nationwide Second Amendment precedent directly affecting California's 37-year-old firearms restrictions. Legal analysts note that while California's statute is not formally on the high court's docket, an adverse ruling against assault weapon prohibitions would control pending Ninth Circuit challenges.",
-      "community_takeaway": "While federal appellate and Supreme Court proceedings may alter firearms classifications in the future, gun owners must continue adhering strictly to current California assault weapon definitions and compliance guidelines.",
-      "source_name": "Daily Journal",
-      "source_url": "https://www.dailyjournal.com/articles/388273-supreme-court-gun-cases-could-reshape-california-firearms-limits"
+      "badge_color": "blue",
+      "headline": "U.S. Supreme Court Appears Divided During Oral Arguments on Semiautomatic Rifle Bans",
+      "statute_or_case": "Cal. Penal Code § 30515; Viramontes v. Cook County & Grant v. Higgins",
+      "summary": "The Sun-Reporter reported that the U.S. Supreme Court heard oral arguments on December 2, 2026, regarding state prohibitions on AR-15 rifles, with justices sharply questioning historical analogs and common-use doctrines. The impending decision will directly control the constitutionality of California's Roberti-Roos Assault Weapons Control Act, which currently remains stayed pending the outcome.",
+      "community_takeaway": "First-time buyers and owners must keep semiautomatic centerfire rifles in strict compliance with current California featureless or fixed-magazine configurations, as no changes to state law occur until the Supreme Court issues a final mandate.",
+      "source_name": "The Sun-Reporter",
+      "source_url": "https://thesunreporter.com/supreme-court-appears-divided-on-assault-weapons-bans-with-california-watching/"
     }
   ]
 }
