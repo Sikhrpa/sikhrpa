@@ -1,8 +1,8 @@
 {
-  "status": "pending",
+  "status": "published",
   "drafted_at": "2026-12-04T13:38:40.964Z",
   "publish_after": "2026-12-05T01:38:40.964Z",
-  "published_at": null,
+  "published_at": "2026-12-05T02:14:55.824Z",
   "rejected_at": null,
   "review_window_hours": 12,
   "payload": {
