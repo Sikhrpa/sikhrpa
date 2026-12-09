@@ -1,7 +1,20 @@
 {
-  "last_updated": "2026-12-05T08:15:02.024Z",
-  "updated_formatted": "December 5, 2026 • 12:15 AM PST",
+  "last_updated": "2026-12-09T00:57:04.550Z",
+  "updated_formatted": "December 8, 2026 • 4:57 PM PST",
   "items": [
+    {
+      "id": "ninth-circuit-en-banc-baird-bonta-open-carry",
+      "date": "2026-12-08",
+      "category": "Court Ruling",
+      "badge_status": "Active",
+      "badge_color": "blue",
+      "headline": "Ninth Circuit En Banc Upholds California Open-Carry Ban in Major Second Amendment Decision",
+      "statute_or_case": "Baird v. Bonta, No. 24-565 (9th Cir. en banc); Cal. Penal Code § 26350",
+      "summary": "In an 11-judge en banc decision, the U.S. Court of Appeals for the Ninth Circuit ruled 9-2 to uphold California's restrictions barring the open carry of handguns in counties with populations of 200,000 or more. The full court reversed a previous three-judge panel decision, concluding that states may restrict one public carry modality so long as licensed concealed carry remains generally accessible.",
+      "community_takeaway": "California firearm owners must remember that open carry remains strictly prohibited in all urban and suburban jurisdictions; lawful public self-defense requires obtaining a state-approved Concealed Carry Weapon (CCW) license.",
+      "source_name": "U.S. Court of Appeals for the Ninth Circuit",
+      "source_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHVFOgnlKlgmKQodKkDyVv1BiarraBmDNjqbhOWz-yxPYCx_ipq2IpyravqTUPMsfiYB9xdXRHdPkWtOmmbiVHb7i0O5pj5KOButdBpapxtal3fqCmIdfz7AWs531zMOyGAyoLe1goRnSp2_Sf634Ok-N8NSCjWopWJrw=="
+    },
     {
       "id": "supreme-court-oral-arguments-assault-weapons-ban",
       "date": "2026-12-03",
@@ -68,6 +81,19 @@
       "source_url": "https://michellawyers.com/are-less-lethal-weapons-arms-californias-pepper-projectile-ban-awaits-a-supreme-court-ruling/"
     },
     {
+      "id": "latimes-la-county-restraining-order-firearm-reforms",
+      "date": "2026-11-10",
+      "category": "Community Safety",
+      "badge_status": "Active",
+      "badge_color": "purple",
+      "headline": "Los Angeles Times Details Countywide Restraining Order Overhaul and Accelerated Firearm Relinquishment",
+      "statute_or_case": "Cal. Family Code § 6389; Cal. Penal Code § 29825",
+      "summary": "The Los Angeles Times reported that the Los Angeles County Board of Supervisors unanimously approved sweeping reforms to overhaul the enforcement of court-ordered protective orders and expedite firearm surrender. The action follows investigative reporting revealing that administrative backlogs previously delayed notice to law enforcement agencies when respondents failed to surrender weapons within mandatory deadlines.",
+      "community_takeaway": "Individuals served with protective orders face rigid statutory deadlines—typically requiring complete surrender of all firearms and ammunition within 24 hours—and local law enforcement now monitors automated surrender compliance in real time.",
+      "source_name": "Los Angeles Times",
+      "source_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHZ-nSEKUrFcGcwOwEkdzvZb04RhXTZ4yitenGSg9dCIMF--H2fGbSCxIvhnffLViKX2-TI-jOHQ3sJQgONtsxvydh9wFeKV_gRRNBrMHSrkwEWQnP10I-iO5l2kmu8xl8KcwmvHshMA6fRHMsLxTpacFCZ43XuxodO2To1h2ZoPVSQKtCnEq5VbbhLHV6tsp5x9mI="
+    },
+    {
       "id": "mynewsla-doj-lawsuit-glendale-excessive-ccw-fees",
       "date": "2026-11-09",
       "category": "State News",
@@ -92,6 +118,19 @@
       "community_takeaway": "Orange County residents can obtain free, California-certified cable locks through county health clinics and community safety events to ensure firearms at home are secured in full accordance with California safe storage laws.",
       "source_name": "Fullerton Observer",
       "source_url": "https://fullertonobserver.com/2026/11/06/orange-county-expands-free-gun-lock-program-to-enhance-public-safety/"
+    },
+    {
+      "id": "ca-doj-firearm-seizure-concord-care-home",
+      "date": "2026-11-05",
+      "category": "CA DOJ Notice",
+      "badge_status": "Active",
+      "badge_color": "emerald",
+      "headline": "CA DOJ Bureau of Firearms Seizes 11 Weapons and Arrests Employee at Concord Care Facility",
+      "statute_or_case": "Cal. Penal Code § 29800 et seq.; Health & Safety Code § 1569 et seq.",
+      "summary": "The California Department of Justice Division of Law Enforcement announced the recovery of 11 firearms and the arrest of an employee following a search warrant executed at a licensed residential care facility in Concord. Special agents from the Bureau of Firearms intervened after identifying unsecured, illegal firearms on the premises of a care facility housing elderly residents and young children.",
+      "community_takeaway": "Firearm owners employed at or operating licensed adult care or child-care properties must verify that firearms are never unlawfully stored or kept on the premises, as California authorities strictly enforce safety compliance in residential care settings.",
+      "source_name": "CA DOJ Bureau of Firearms",
+      "source_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGs7-YExKruKQOnigKgFmxg3AJPMVQw7Y0OI9FLrmpk2PuCWeEtCBDIMMTMC2YWS9h5BYiWcMKwza1sCPp4ByLUcz-bgROtOuPsUdQUGz_D3dqXreJaZgAjGRhGJ_tkeIbBldxoO7aKQZeM_wHK0m0Rlg5e9B27bx5vnMacFygANwFm0Co7NjqFNDL5ZlxuSUsU9Cq9EwmrWzx9HNkvjdUJZXWvUtdg4Yq8a4PR"
     },
     {
       "id": "ca-doj-amicus-brief-scotus-assault-weapons",
@@ -144,6 +183,19 @@
       "community_takeaway": "Retail consumers should note that California firearm dealers currently remain legally required to maintain active video and audio recording systems on premises while appellate challenges proceed.",
       "source_name": "U.S. Court of Appeals for the Ninth Circuit",
       "source_url": "https://www.ca9.uscourts.gov"
+    },
+    {
+      "id": "ca-doj-tulare-county-firearm-enforcement",
+      "date": "2026-10-20",
+      "category": "CA DOJ Notice",
+      "badge_status": "Active",
+      "badge_color": "emerald",
+      "headline": "CA DOJ Regional Task Force Seizes Firearms and Recovers Stolen Handgun in Central Valley Operation",
+      "statute_or_case": "Cal. Penal Code §§ 25250, 29800; Cal. Penal Code § 11106",
+      "summary": "The California Department of Justice announced the arrest of two suspects and the seizure of six firearms, including a handgun reported stolen in 2023, during an operation coordinated by the Tulare County Agencies Regional Gun Violence Enforcement Team. The enforcement initiative targeted prohibited individuals unlawfully possessing weapons and ammunition in residential areas.",
+      "community_takeaway": "Gun owners who lose a firearm or experience a theft must file an immediate police report within state statutory deadlines to prevent legal liability if the serialized weapon is subsequently seized in criminal investigations.",
+      "source_name": "California Department of Justice",
+      "source_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEAlHRSd648tFyRKD1ZpXsvcB9jDv6lyZVovUBuDRHRjDKoWG61LXTlcY0ODApHVc3c_eAVnzD3fpCPBgPTvZwfWqKogS1h64XE9kK57RMHAoWs0X9QqwVKajfgw_TjUtZF3gzdWobB8saHDh0bmWWWIvA5QQANeujE4E31NCRg1w0kfE7blY8MAsbPpsMbosgRk2GupqpPWgjrbyR_L__H521tlIpR5g=="
     },
     {
       "id": "ninth-circuit-california-v-atf-ghost-guns",

@@ -1,20 +1,20 @@
 {
-  "last_updated": "2026-12-05T08:15:02.024Z",
-  "updated_formatted": "December 5, 2026 • 12:15 AM PST",
-  "total_count": 50,
+  "last_updated": "2026-12-09T00:57:04.550Z",
+  "updated_formatted": "December 8, 2026 • 4:57 PM PST",
+  "total_count": 54,
   "items": [
     {
-      "id": "supreme-court-oral-arguments-assault-weapons-ban",
-      "date": "2026-12-03",
-      "category": "State News",
-      "badge_status": "Pending Review",
+      "id": "ninth-circuit-en-banc-baird-bonta-open-carry",
+      "date": "2026-12-08",
+      "category": "Court Ruling",
+      "badge_status": "Active",
       "badge_color": "blue",
-      "headline": "U.S. Supreme Court Appears Divided During Oral Arguments on Semiautomatic Rifle Bans",
-      "statute_or_case": "Cal. Penal Code § 30515; Viramontes v. Cook County & Grant v. Higgins",
-      "summary": "The Sun-Reporter reported that the U.S. Supreme Court heard oral arguments on December 2, 2026, regarding state prohibitions on AR-15 rifles, with justices sharply questioning historical analogs and common-use doctrines. The impending decision will directly control the constitutionality of California's Roberti-Roos Assault Weapons Control Act, which currently remains stayed pending the outcome.",
-      "community_takeaway": "First-time buyers and owners must keep semiautomatic centerfire rifles in strict compliance with current California featureless or fixed-magazine configurations, as no changes to state law occur until the Supreme Court issues a final mandate.",
-      "source_name": "The Sun-Reporter",
-      "source_url": "https://thesunreporter.com/supreme-court-appears-divided-on-assault-weapons-bans-with-california-watching/"
+      "headline": "Ninth Circuit En Banc Upholds California Open-Carry Ban in Major Second Amendment Decision",
+      "statute_or_case": "Baird v. Bonta, No. 24-565 (9th Cir. en banc); Cal. Penal Code § 26350",
+      "summary": "In an 11-judge en banc decision, the U.S. Court of Appeals for the Ninth Circuit ruled 9-2 to uphold California's restrictions barring the open carry of handguns in counties with populations of 200,000 or more. The full court reversed a previous three-judge panel decision, concluding that states may restrict one public carry modality so long as licensed concealed carry remains generally accessible.",
+      "community_takeaway": "California firearm owners must remember that open carry remains strictly prohibited in all urban and suburban jurisdictions; lawful public self-defense requires obtaining a state-approved Concealed Carry Weapon (CCW) license.",
+      "source_name": "U.S. Court of Appeals for the Ninth Circuit",
+      "source_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHVFOgnlKlgmKQodKkDyVv1BiarraBmDNjqbhOWz-yxPYCx_ipq2IpyravqTUPMsfiYB9xdXRHdPkWtOmmbiVHb7i0O5pj5KOButdBpapxtal3fqCmIdfz7AWs531zMOyGAyoLe1goRnSp2_Sf634Ok-N8NSCjWopWJrw=="
     }
   ]
 }
