@@ -259,7 +259,7 @@ function writeNewsOutputs(outputData) {
   fs.writeFileSync(LATEST_FILE_PATH, JSON.stringify(latestPayload, null, 2) + '\n', 'utf-8');
 }
 
-async function fetchBiWeeklyNews() {
+async function fetchWeeklyNews() {
   const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
   if (!GEMINI_API_KEY) {
     console.error('Error: GEMINI_API_KEY environment variable is missing.');
@@ -490,5 +490,5 @@ module.exports = {
 };
 
 if (require.main === module) {
-  fetchBiWeeklyNews();
+  fetchWeeklyNews();
 }

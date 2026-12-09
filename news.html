@@ -208,7 +208,7 @@
       <!-- Live Last Verified Status Pill -->
       <div class="mt-4 inline-flex items-center gap-2 bg-white border border-slate-200 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs text-slate-600 shadow-sm max-w-full">
         <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
-        <span class="truncate">Latest Bi-Weekly Update: <strong id="newsLastUpdated" class="text-slate-900">Loading Legal Watch archive...</strong></span>
+        <span class="truncate">Latest Weekly Update: <strong id="newsLastUpdated" class="text-slate-900">Loading Legal Watch archive...</strong></span>
       </div>
     </div>
 
@@ -506,14 +506,14 @@
 
       } catch (err) {
         console.warn('News loading issue:', err);
-        if (updatedSpan) updatedSpan.innerText = 'Bi-Weekly Legal Watch Active';
+        if (updatedSpan) updatedSpan.innerText = 'Weekly Legal Watch Active';
         if (countLabel) countLabel.innerText = 'Displaying regulatory summary';
         container.innerHTML = `
           <div class="col-span-full p-6 bg-white rounded-2xl border-2 border-slate-200 text-center">
             <i data-lucide="info" class="w-8 h-8 text-blue-900 mx-auto mb-2"></i>
             <h3 class="font-bold text-slate-900 text-base mb-1">Archive Synchronizing</h3>
             <p class="text-xs text-slate-600 max-w-md mx-auto mb-4">
-              The bi-weekly Legal Watch sweep is currently compiling newly chaptered bills and notices. In the meantime, please refer directly to the official California Department of Justice portal.
+              The weekly Legal Watch sweep is currently compiling newly chaptered bills and notices. In the meantime, please refer directly to the official California Department of Justice portal.
             </p>
             <a href="https://oag.ca.gov/firearms" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 bg-blue-900 text-white rounded-xl text-xs font-bold hover:bg-blue-800 transition-colors">
               <span>Open CA DOJ Firearms Bureau</span>

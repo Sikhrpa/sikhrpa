@@ -61,7 +61,7 @@ Our mission is to provide rigorous public education on firearm safety, proper ha
 │   └── process_handgun_assets.py# Handgun silhouette scrubbing & 100 px/in scale calibration pipeline
 └── .github/
     └── workflows/
-        ├── update_news.yml      # Automated bi-weekly (Tue & Fri) GitHub Actions workflow
+        ├── update_news.yml      # Automated weekly (Fri) GitHub Actions workflow
         ├── update_deals.yml     # Thursday 7:00 PM PT draft generator + 12h advance preview email workflow
         ├── publish_deals.yml    # Friday 7:00 AM PT auto-publish (assumes approval if no rejection) + manual approve/reject
         └── site-check.yml       # Automated PR & main branch CI quality/security verification
@@ -87,8 +87,8 @@ Our mission is to provide rigorous public education on firearm safety, proper ha
 - **IRS § 170(f)(8) Compliance:** Donors and volunteers can submit receipt or reimbursement requests (with drag-and-drop file attachment) and receive formal signed PDF acknowledgment letters.
 - **Officer Portal (`admin.html`):** Secured sign-in for the President and Treasurer with POST-first authentication (and optional HMAC session tokens via `scripts/apps_script_auth_upgrade.gs`), HTML-escaped rendering, sanitized attachment URLs, strict response validation, and CSPRNG 6-digit receipt IDs.
 
-### 5. Automated Bi-Weekly Legal Watch (`news.html`)
-- **AI-Powered Grounding:** Automated Tuesday & Friday GitHub Actions workflow queries Gemini with Google Search Grounding, deduplicates against recent archive entries (fuzzy headline + bill/case/bulletin matching within 14 days), verifies HTTP URL reachability, and publishes both `data/news.json` and lightweight `data/news-latest.json`.
+### 5. Automated Weekly Legal Watch (`news.html`)
+- **AI-Powered Grounding:** Automated weekly Friday GitHub Actions workflow queries Gemini with Google Search Grounding, deduplicates against recent archive entries (fuzzy headline + bill/case/bulletin matching within 14 days), verifies HTTP URL reachability, and publishes both `data/news.json` and lightweight `data/news-latest.json`.
 
 ### 6. Automated Weekly Range & Safety Gear Deals (`gear-deals.html`)
 - **2-Stage 12-Hour Email Approval Pipeline:** Every Thursday at 7:00 PM PT (`.github/workflows/update_deals.yml`), Gemini Search Grounding drafts the week's deals into `data/gear-deals-draft.json` and emails a full HTML review preview (`scripts/send_deals_preview_email.py`, using `SMTP_USERNAME` & `SMTP_PASSWORD` secrets) to `tarun@sikhrpa.org`. Every Friday at 7:00 AM PT — 12 hours later — `.github/workflows/publish_deals.yml` assumes approval and publishes automatically unless rejected (or published early) via the Actions workflow or draft file.
