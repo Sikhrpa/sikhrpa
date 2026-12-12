@@ -1,20 +1,20 @@
 {
-  "last_updated": "2026-12-09T00:57:04.550Z",
-  "updated_formatted": "December 8, 2026 • 4:57 PM PST",
-  "total_count": 54,
+  "last_updated": "2026-12-12T15:00:30.842Z",
+  "updated_formatted": "December 12, 2026 • 7:00 AM PST",
+  "total_count": 55,
   "items": [
     {
-      "id": "ninth-circuit-en-banc-baird-bonta-open-carry",
-      "date": "2026-12-08",
+      "id": "ninth-circuit-sanchez-bonta-suppressor-ruling",
+      "date": "2026-12-11",
       "category": "Court Ruling",
       "badge_status": "Active",
       "badge_color": "blue",
-      "headline": "Ninth Circuit En Banc Upholds California Open-Carry Ban in Major Second Amendment Decision",
-      "statute_or_case": "Baird v. Bonta, No. 24-565 (9th Cir. en banc); Cal. Penal Code § 26350",
-      "summary": "In an 11-judge en banc decision, the U.S. Court of Appeals for the Ninth Circuit ruled 9-2 to uphold California's restrictions barring the open carry of handguns in counties with populations of 200,000 or more. The full court reversed a previous three-judge panel decision, concluding that states may restrict one public carry modality so long as licensed concealed carry remains generally accessible.",
-      "community_takeaway": "California firearm owners must remember that open carry remains strictly prohibited in all urban and suburban jurisdictions; lawful public self-defense requires obtaining a state-approved Concealed Carry Weapon (CCW) license.",
+      "headline": "Ninth Circuit Affirms California Firearm Suppressor Ban in Sanchez v. Bonta",
+      "statute_or_case": "Sanchez v. Bonta, No. 24-5566 (9th Cir.); Cal. Penal Code § 33410",
+      "summary": "In a published opinion, a three-judge panel of the U.S. Court of Appeals for the Ninth Circuit affirmed the dismissal of a Second Amendment challenge to California's criminal suppressor prohibition under Penal Code § 33410. The court held that firearm suppressors are optional accessories rather than bearable arms protected by the Second Amendment text, meaning the state's categorical ban remains fully enforceable without requiring historical analogue analysis.",
+      "community_takeaway": "California gun owners and firearm hobbyists must note that manufacturing, purchasing, or possessing silencers remains a felony under state law, as federal appellate precedent confirms suppressors enjoy no Second Amendment protection.",
       "source_name": "U.S. Court of Appeals for the Ninth Circuit",
-      "source_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHVFOgnlKlgmKQodKkDyVv1BiarraBmDNjqbhOWz-yxPYCx_ipq2IpyravqTUPMsfiYB9xdXRHdPkWtOmmbiVHb7i0O5pj5KOButdBpapxtal3fqCmIdfz7AWs531zMOyGAyoLe1goRnSp2_Sf634Ok-N8NSCjWopWJrw=="
+      "source_url": "https://www.ca9.uscourts.gov/opinions/"
     }
   ]
 }
