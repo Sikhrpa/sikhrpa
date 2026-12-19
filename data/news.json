@@ -1,6 +1,6 @@
 {
-  "last_updated": "2026-12-12T15:00:30.842Z",
-  "updated_formatted": "December 12, 2026 • 7:00 AM PST",
+  "last_updated": "2026-12-19T05:35:44.488Z",
+  "updated_formatted": "December 18, 2026 • 9:35 PM PST",
   "items": [
     {
       "id": "ninth-circuit-sanchez-bonta-suppressor-ruling",
@@ -29,6 +29,19 @@
       "source_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHVFOgnlKlgmKQodKkDyVv1BiarraBmDNjqbhOWz-yxPYCx_ipq2IpyravqTUPMsfiYB9xdXRHdPkWtOmmbiVHb7i0O5pj5KOButdBpapxtal3fqCmIdfz7AWs531zMOyGAyoLe1goRnSp2_Sf634Ok-N8NSCjWopWJrw=="
     },
     {
+      "id": "calmatters-retail-compliance-assault-weapons-ban-2026",
+      "date": "2026-12-04",
+      "category": "State News",
+      "badge_status": "Active",
+      "badge_color": "emerald",
+      "headline": "CalMatters Analyzes Retail Firearm Availability and Compliance Adaptations Under California Assault Weapon Ban",
+      "statute_or_case": "Cal. Penal Code §§ 30510, 30515",
+      "summary": "A detailed CalMatters analysis documented how firearm retailers across California continue to lawfully inventory and sell semiautomatic centerfire rifles configured to comply with state statutes. The report highlights that because California's ban focuses on exterior tactical characteristics—such as pistol grips, flash hiders, and collapsible stocks—manufacturers and consumers utilize featureless grips or fixed-magazine mechanisms to maintain compliance.",
+      "community_takeaway": "Rifle owners must ensure that any centerfire semiautomatic rifle possessed in California strictly adheres to featureless component guidelines or utilizes an approved fixed-magazine locking mechanism to avoid inadvertent felony violations under Penal Code § 30515.",
+      "source_name": "CalMatters",
+      "source_url": "https://calmatters.org/commentary/2026/12/california-assault-rifle-ban-loopholes/"
+    },
+    {
       "id": "supreme-court-oral-arguments-assault-weapons-ban",
       "date": "2026-12-03",
       "category": "State News",
@@ -40,6 +53,32 @@
       "community_takeaway": "First-time buyers and owners must keep semiautomatic centerfire rifles in strict compliance with current California featureless or fixed-magazine configurations, as no changes to state law occur until the Supreme Court issues a final mandate.",
       "source_name": "The Sun-Reporter",
       "source_url": "https://thesunreporter.com/supreme-court-appears-divided-on-assault-weapons-bans-with-california-watching/"
+    },
+    {
+      "id": "ca-doj-bof-dros-dmv-mismatch-emergency-rulemaking-2026",
+      "date": "2026-11-24",
+      "category": "CA DOJ Notice",
+      "badge_status": "Regulatory Notice",
+      "badge_color": "amber",
+      "headline": "CA DOJ Bureau of Firearms Proposes Emergency Rulemaking to Resolve DROS DMV Mismatch Rejections",
+      "statute_or_case": "Cal. Penal Code § 28220; 11 CCR § 4000 et seq.",
+      "summary": "The California Department of Justice published a formal Finding of Emergency and proposed regulations to rectify recurring DMV mismatch errors encountered during dealer background checks. The emergency rules establish clearer administrative standards to correct transposed name fields, address discrepancies, and clerical driver's license errors that unnecessarily delay lawful firearm delivery.",
+      "community_takeaway": "When purchasing a firearm, buyers should verify that their personal identifying information on dealer intake paperwork identically mirrors their official California Department of Motor Vehicles record to avert transactional delays or false background check rejections.",
+      "source_name": "CA DOJ Bureau of Firearms",
+      "source_url": "https://oag.ca.gov/regulations"
+    },
+    {
+      "id": "ca-doj-bof-handgun-roster-update-november-2026",
+      "date": "2026-11-24",
+      "category": "CA DOJ Notice",
+      "badge_status": "Active",
+      "badge_color": "emerald",
+      "headline": "CA DOJ Bureau of Firearms Updates Certified Handgun Roster with Newly Approved Compliant Models",
+      "statute_or_case": "Cal. Penal Code §§ 31910, 32000",
+      "summary": "The CA DOJ Bureau of Firearms updated its Roster of Handguns Certified for Sale, officially certifying several newly released semiautomatic pistol variants from major manufacturers for commercial sale in California. The added models met the state's mandatory laboratory requirements, including verified chamber load indicators and magazine disconnect safety mechanisms required for commercial handgun roster inclusion.",
+      "community_takeaway": "Before purchasing or ordering a handgun online for transfer, buyers must ensure the exact manufacturer model number and SKU are active on the California Certified Roster, as minor factory revisions not listed cannot be delivered by licensed dealers.",
+      "source_name": "CA DOJ Bureau of Firearms",
+      "source_url": "https://oag.ca.gov/firearms/certified-handguns/recently-added"
     },
     {
       "id": "san-diego-county-annual-gun-violence-reduction-report",
@@ -105,6 +144,19 @@
       "community_takeaway": "Individuals served with protective orders face rigid statutory deadlines—typically requiring complete surrender of all firearms and ammunition within 24 hours—and local law enforcement now monitors automated surrender compliance in real time.",
       "source_name": "Los Angeles Times",
       "source_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHZ-nSEKUrFcGcwOwEkdzvZb04RhXTZ4yitenGSg9dCIMF--H2fGbSCxIvhnffLViKX2-TI-jOHQ3sJQgONtsxvydh9wFeKV_gRRNBrMHSrkwEWQnP10I-iO5l2kmu8xl8KcwmvHshMA6fRHMsLxTpacFCZ43XuxodO2To1h2ZoPVSQKtCnEq5VbbhLHV6tsp5x9mI="
+    },
+    {
+      "id": "ca-doj-bof-firearm-safety-device-gun-safe-standards-2026",
+      "date": "2026-11-09",
+      "category": "CA DOJ Notice",
+      "badge_status": "Active",
+      "badge_color": "purple",
+      "headline": "CA DOJ Bureau of Firearms Issues Modified Standards for Firearm Safety Devices and Gun Safes",
+      "statute_or_case": "Cal. Penal Code §§ 23635, 23650; 11 CCR §§ 4082, 4102",
+      "summary": "The California Department of Justice Division of Law Enforcement issued modified text for proposed regulations governing certified firearm safety device (FSD) testing laboratories and gun safe specifications. The updated regulatory text provides technical refinements to laboratory test procedures, lock attack resistance standards, and container dimensions required for state certification.",
+      "community_takeaway": "Gun owners looking to establish compliant home storage should verify that their locking containers and lockboxes meet state standards or appear on the official CA DOJ Roster of Firearm Safety Devices.",
+      "source_name": "CA DOJ Bureau of Firearms",
+      "source_url": "https://oag.ca.gov/regulations"
     },
     {
       "id": "mynewsla-doj-lawsuit-glendale-excessive-ccw-fees",
