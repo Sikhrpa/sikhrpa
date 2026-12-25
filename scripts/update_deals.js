@@ -58,6 +58,100 @@ const DEFAULT_CATEGORY_ICONS = {
   'security-prep': 'shield-check'
 };
 
+const INTERACTIONS_ENDPOINT = 'https://generativelanguage.googleapis.com/v1/interactions';
+const INTERACTIONS_API_REVISION = '2026-05-20';
+const DEFAULT_GEMINI_MODEL = 'gemini-helium';
+
+const DEALS_RESPONSE_SCHEMA = {
+  type: 'object',
+  properties: {
+    deals: {
+      type: 'array',
+      items: {
+        type: 'object',
+        properties: {
+          id: { type: 'string' },
+          name: { type: 'string' },
+          brand: { type: 'string' },
+          category: { type: 'string', enum: Array.from(VALID_CATEGORY_IDS) },
+          retailer_type: { type: 'string', enum: ['amazon', 'direct'] },
+          retailer_name: { type: 'string' },
+          discount_badge: { type: 'string' },
+          deal_highlight: { type: 'string' },
+          badge_tone: { type: 'string', enum: Array.from(VALID_BADGE_TONES) },
+          icon: { type: 'string', enum: Array.from(VALID_ICONS) },
+          price_tier: { type: 'string' },
+          verified_date: { type: 'string' },
+          verified_note: { type: 'string' },
+          summary: { type: 'string' },
+          sale_price: { type: 'string' },
+          list_price: { type: 'string' },
+          promo_code: { type: 'string' },
+          deal_url: { type: 'string' },
+          amazon_asin: { type: 'string' },
+          amazon_search_query: { type: 'string' },
+          source_url: { type: 'string' }
+        },
+        required: [
+          'id',
+          'name',
+          'brand',
+          'category',
+          'retailer_type',
+          'retailer_name',
+          'discount_badge',
+          'deal_highlight',
+          'badge_tone',
+          'icon',
+          'price_tier',
+          'verified_date',
+          'verified_note',
+          'summary',
+          'sale_price',
+          'list_price',
+          'promo_code',
+          'deal_url',
+          'amazon_asin',
+          'amazon_search_query',
+          'source_url'
+        ]
+      }
+    }
+  },
+  required: ['deals']
+};
+
+function extractInteractionText(interaction) {
+  if (!interaction || typeof interaction !== 'object') {
+    throw new Error('Invalid Interactions API response payload.');
+  }
+  if (interaction.status && interaction.status !== 'completed') {
+    throw new Error(
+      `Gemini interaction did not complete (status: ${interaction.status}, error: ${JSON.stringify(interaction.error || null)}).`
+    );
+  }
+  const steps = Array.isArray(interaction.steps) ? interaction.steps : [];
+  let outputSteps = [];
+  for (let i = steps.length - 1; i >= 0; i--) {
+    const step = steps[i];
+    if (step && step.type === 'model_output') {
+      outputSteps.unshift(step);
+    } else if (outputSteps.length > 0) {
+      break;
+    }
+  }
+  const parts = [];
+  for (const step of outputSteps) {
+    if (!Array.isArray(step.content)) continue;
+    for (const part of step.content) {
+      if (part && part.type === 'text' && typeof part.text === 'string') {
+        parts.push(part.text);
+      }
+    }
+  }
+  return parts.join('').trim();
+}
+
 const AUTHORIZED_MEDICAL_HOSTS = [
   'narescue.com',
   'rescue-essentials.com',
@@ -495,8 +589,7 @@ async function fetchWeeklyDeals() {
     process.exit(1);
   }
 
-  const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-3.8-flash';
-  const API_ENDPOINT = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(GEMINI_MODEL)}:generateContent?key=${GEMINI_API_KEY}`;
+  const GEMINI_MODEL = process.env.GEMINI_MODEL || DEFAULT_GEMINI_MODEL;
 
   const now = new Date();
   const todayIso = now.toISOString().split('T')[0];
@@ -509,7 +602,7 @@ async function fetchWeeklyDeals() {
     .filter(Boolean);
 
   console.log(`Loaded ${catalog.length} authorized catalog images and ${pinnedDeals.length} officer-pinned deal(s).`);
-  console.log(`Querying Gemini (${GEMINI_MODEL}) with Google Search Grounding for weekly gear deals as of ${todayIso}...`);
+  console.log(`Querying Gemini (${GEMINI_MODEL}) via Interactions API with Google Search Grounding for weekly gear deals as of ${todayIso}...`);
 
   const prompt = `
 You are a gear research editor for the Sikh Rifle and Pistol Association (SikhRPA), a California 501(c)(3) educational nonprofit focused on firearm safety, California compliance, Dastar-friendly range PPE, safe storage, and home/emergency preparedness.
@@ -540,46 +633,56 @@ RETAILER MIX & STRICT COMPLIANCE RULES:
 - Set "verified_date" to "${todayIso}".
 
 Output Format:
-Return ONLY a valid JSON array (no markdown backticks, no commentary). Follow this exact schema:
-[
-  {
-    "id": "unique-kebab-slug",
-    "name": "Product Name",
-    "brand": "Brand Name",
-    "category": "ppe" | "storage" | "optics-lights" | "security-prep",
-    "retailer_type": "amazon" | "direct",
-    "retailer_name": "Amazon" or "Primary Arms" / "Vaultek Direct" / etc.,
-    "discount_badge": "e.g. 30% OFF | PRICE DROP | 90-DAY LOW | DIRECT PROMO",
-    "deal_highlight": "Short 3-5 word highlight (no $ prices for Amazon)",
-    "badge_tone": "amber" | "emerald" | "blue" | "rose",
-    "icon": "headphones" | "shield-check" | "lock" | "briefcase" | "wrench" | "flashlight" | "crosshair" | "fingerprint" | "video" | "battery-charging" | "zap" | "heart-pulse" | "tag",
-    "price_tier": "$ • Budget" | "$$ • Mid-Range" | "$$$ • Pro" | "$$$$ • Premium",
-    "verified_date": "${todayIso}",
-    "verified_note": "e.g. Checked ${formatShortMonthDay(todayIso)} • Amazon Price Drop",
-    "summary": "1-2 concise sentences on why this gear is useful for safety/range/prep and the current deal.",
-    "sale_price": "" (for amazon) or "$129.99" (for direct if verified),
-    "list_price": "" (for amazon) or "$179.99" (for direct if verified),
-    "promo_code": "" or "SAVE10" (direct only),
-    "deal_url": "" (for amazon) or "https://verified-direct-url..." (for direct),
-    "amazon_asin": "" or "B0XXXXXXXX" (amazon only, leave blank if unsure),
-    "amazon_search_query": "Targeted Amazon search terms" (amazon only),
-    "source_url": "" or "https://verified-editorial-or-promo-source..."
-  }
-]
+Return ONLY valid JSON matching the required schema (no markdown backticks, no commentary):
+{
+  "deals": [
+    {
+      "id": "unique-kebab-slug",
+      "name": "Product Name",
+      "brand": "Brand Name",
+      "category": "ppe" | "storage" | "optics-lights" | "security-prep",
+      "retailer_type": "amazon" | "direct",
+      "retailer_name": "Amazon" or "Primary Arms" / "Vaultek Direct" / etc.,
+      "discount_badge": "e.g. 30% OFF | PRICE DROP | 90-DAY LOW | DIRECT PROMO",
+      "deal_highlight": "Short 3-5 word highlight (no $ prices for Amazon)",
+      "badge_tone": "amber" | "emerald" | "blue" | "rose",
+      "icon": "headphones" | "shield-check" | "lock" | "briefcase" | "wrench" | "flashlight" | "crosshair" | "fingerprint" | "video" | "battery-charging" | "zap" | "heart-pulse" | "tag",
+      "price_tier": "$ • Budget" | "$$ • Mid-Range" | "$$$ • Pro" | "$$$$ • Premium",
+      "verified_date": "${todayIso}",
+      "verified_note": "e.g. Checked ${formatShortMonthDay(todayIso)} • Amazon Price Drop",
+      "summary": "1-2 concise sentences on why this gear is useful for safety/range/prep and the current deal.",
+      "sale_price": "" (for amazon) or "$129.99" (for direct if verified),
+      "list_price": "" (for amazon) or "$179.99" (for direct if verified),
+      "promo_code": "" or "SAVE10" (direct only),
+      "deal_url": "" (for amazon) or "https://verified-direct-url..." (for direct),
+      "amazon_asin": "" or "B0XXXXXXXX" (amazon only, leave blank if unsure),
+      "amazon_search_query": "Targeted Amazon search terms" (amazon only),
+      "source_url": "" or "https://verified-editorial-or-promo-source..."
+    }
+  ]
+}
 `;
 
   const payload = {
-    contents: [{ parts: [{ text: prompt }] }],
-    tools: [{ googleSearch: {} }],
-    generationConfig: {
-      temperature: 0.15
+    model: GEMINI_MODEL,
+    store: false,
+    input: prompt,
+    tools: [{ type: 'google_search' }],
+    response_format: {
+      type: 'text',
+      mime_type: 'application/json',
+      schema: DEALS_RESPONSE_SCHEMA
     }
   };
 
   try {
-    const response = await fetch(API_ENDPOINT, {
+    const response = await fetch(INTERACTIONS_ENDPOINT, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        'x-goog-api-key': GEMINI_API_KEY,
+        'Api-Revision': INTERACTIONS_API_REVISION
+      },
       body: JSON.stringify(payload)
     });
 
@@ -589,29 +692,19 @@ Return ONLY a valid JSON array (no markdown backticks, no commentary). Follow th
     }
 
     const result = await response.json();
-    const candidate = result.candidates?.[0];
-    if (!candidate) {
-      throw new Error('No candidate returned from Gemini API.');
-    }
-
-    const parts = candidate.content?.parts || [];
-    const rawContent = parts.map(p => p.text || '').join('').trim();
+    const rawContent = extractInteractionText(result);
     if (!rawContent) {
-      throw new Error(`Empty response from Gemini (finishReason: ${candidate.finishReason || 'UNKNOWN'}).`);
+      console.error('Empty interaction response received:', JSON.stringify(result, null, 2));
+      throw new Error(`Empty response from Gemini (status: ${result.status || 'UNKNOWN'}).`);
     }
 
-    let cleanJsonText = rawContent;
-    const jsonMatch = rawContent.match(/\[\s*\{[\s\S]*\}\s*\]/);
-    if (jsonMatch) {
-      cleanJsonText = jsonMatch[0];
-    } else {
-      cleanJsonText = cleanJsonText
-        .replace(/^```(?:json)?\s*/i, '')
-        .replace(/\s*```$/i, '')
-        .trim();
-    }
+    const cleanJsonText = rawContent
+      .replace(/^```(?:json)?\s*/i, '')
+      .replace(/\s*```$/i, '')
+      .trim();
 
-    const incomingRaw = JSON.parse(cleanJsonText);
+    const parsed = JSON.parse(cleanJsonText);
+    const incomingRaw = Array.isArray(parsed) ? parsed : parsed?.deals;
     if (!Array.isArray(incomingRaw) || incomingRaw.length === 0) {
       throw new Error('Gemini response was not a valid non-empty JSON array.');
     }
@@ -715,6 +808,8 @@ Return ONLY a valid JSON array (no markdown backticks, no commentary). Follow th
 }
 
 module.exports = {
+  DEALS_RESPONSE_SCHEMA,
+  extractInteractionText,
   hostMatchesDomain,
   isAmazonUrl,
   isAuthorizedMedicalHost,

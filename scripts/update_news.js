@@ -7,6 +7,88 @@ const LATEST_FILE_PATH = path.join(DATA_DIR, 'news-latest.json');
 
 const DEDUP_WINDOW_DAYS = 14;
 const URL_CHECK_TIMEOUT_MS = 8000;
+const INTERACTIONS_ENDPOINT = 'https://generativelanguage.googleapis.com/v1/interactions';
+const INTERACTIONS_API_REVISION = '2026-05-20';
+const DEFAULT_GEMINI_MODEL = 'gemini-helium';
+
+const NEWS_RESPONSE_SCHEMA = {
+  type: 'object',
+  properties: {
+    items: {
+      type: 'array',
+      items: {
+        type: 'object',
+        properties: {
+          id: { type: 'string' },
+          date: { type: 'string' },
+          category: {
+            type: 'string',
+            enum: ['Legislation', 'Court Ruling', 'CA DOJ Notice', 'State News', 'Community Safety']
+          },
+          badge_status: {
+            type: 'string',
+            enum: ['Active', 'Stayed / Enjoined', 'Pending Review', 'In Effect', 'Regulatory Notice']
+          },
+          badge_color: {
+            type: 'string',
+            enum: ['emerald', 'amber', 'blue', 'purple']
+          },
+          headline: { type: 'string' },
+          statute_or_case: { type: 'string' },
+          summary: { type: 'string' },
+          community_takeaway: { type: 'string' },
+          source_name: { type: 'string' },
+          source_url: { type: 'string' }
+        },
+        required: [
+          'id',
+          'date',
+          'category',
+          'badge_status',
+          'badge_color',
+          'headline',
+          'statute_or_case',
+          'summary',
+          'community_takeaway',
+          'source_name',
+          'source_url'
+        ]
+      }
+    }
+  },
+  required: ['items']
+};
+
+function extractInteractionText(interaction) {
+  if (!interaction || typeof interaction !== 'object') {
+    throw new Error('Invalid Interactions API response payload.');
+  }
+  if (interaction.status && interaction.status !== 'completed') {
+    throw new Error(
+      `Gemini interaction did not complete (status: ${interaction.status}, error: ${JSON.stringify(interaction.error || null)}).`
+    );
+  }
+  const steps = Array.isArray(interaction.steps) ? interaction.steps : [];
+  let outputSteps = [];
+  for (let i = steps.length - 1; i >= 0; i--) {
+    const step = steps[i];
+    if (step && step.type === 'model_output') {
+      outputSteps.unshift(step);
+    } else if (outputSteps.length > 0) {
+      break;
+    }
+  }
+  const parts = [];
+  for (const step of outputSteps) {
+    if (!Array.isArray(step.content)) continue;
+    for (const part of step.content) {
+      if (part && part.type === 'text' && typeof part.text === 'string') {
+        parts.push(part.text);
+      }
+    }
+  }
+  return parts.join('').trim();
+}
 
 const STOP_WORDS = new Set([
   'the', 'a', 'an', 'and', 'or', 'of', 'to', 'in', 'on', 'for', 'with', 'by', 'at', 'from',
@@ -266,7 +348,7 @@ async function fetchWeeklyNews() {
     process.exit(1);
   }
 
-  const API_ENDPOINT = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${GEMINI_API_KEY}`;
+  const GEMINI_MODEL = process.env.GEMINI_MODEL || DEFAULT_GEMINI_MODEL;
 
   let existingArchive = { items: [] };
   if (fs.existsSync(NEWS_FILE_PATH)) {
@@ -286,7 +368,7 @@ async function fetchWeeklyNews() {
     .map(it => `- [${it.date || 'N/A'}] (${it.statute_or_case || 'N/A'}) ${it.headline || ''}`)
     .join('\n');
 
-  console.log('Querying Gemini with Google Search Grounding for recent California firearms legal updates...');
+  console.log(`Querying Gemini (${GEMINI_MODEL}) via Interactions API with Google Search Grounding for recent California firearms legal updates...`);
 
   const currentDateIso = new Date().toISOString().split('T')[0];
 
@@ -320,41 +402,46 @@ CRITICAL DATE, URL & RECENCY RULES:
 - Every "source_url" MUST be a real, live, directly verifiable HTTPS URL from Google Search results (never fabricate or guess article slugs).
 
 Output Format:
-Return ONLY valid JSON (no markdown ticks, no surrounding codeblock markers, no conversation text).
-Follow this exact schema:
-[
-  {
-    "id": "unique-kebab-slug",
-    "date": "YYYY-MM-DD",
-    "category": "Legislation" | "Court Ruling" | "CA DOJ Notice" | "State News" | "Community Safety",
-    "badge_status": "Active" | "Stayed / Enjoined" | "Pending Review" | "In Effect" | "Regulatory Notice",
-    "badge_color": "emerald" | "amber" | "blue" | "purple",
-    "headline": "Concise, factual headline describing the recent event",
-    "statute_or_case": "e.g., Boland v. Bonta, SB 2, or CA Penal Code § 25100",
-    "summary": "2 concise sentences explaining what happened and what the legal requirement or status is.",
-    "community_takeaway": "Actionable advice for first-time owners and families (what to do or verify).",
-    "source_name": "Official entity or major news outlet (e.g., 9th Circuit, CA DOJ, CalMatters)",
-    "source_url": "Direct HTTPS URL to official court docket, CA legislature site, or verified article"
-  }
-]
+Return ONLY valid JSON matching the required schema (no markdown ticks, no surrounding codeblock markers, no conversation text):
+{
+  "items": [
+    {
+      "id": "unique-kebab-slug",
+      "date": "YYYY-MM-DD",
+      "category": "Legislation" | "Court Ruling" | "CA DOJ Notice" | "State News" | "Community Safety",
+      "badge_status": "Active" | "Stayed / Enjoined" | "Pending Review" | "In Effect" | "Regulatory Notice",
+      "badge_color": "emerald" | "amber" | "blue" | "purple",
+      "headline": "Concise, factual headline describing the recent event",
+      "statute_or_case": "e.g., Boland v. Bonta, SB 2, or CA Penal Code § 25100",
+      "summary": "2 concise sentences explaining what happened and what the legal requirement or status is.",
+      "community_takeaway": "Actionable advice for first-time owners and families (what to do or verify).",
+      "source_name": "Official entity or major news outlet (e.g., 9th Circuit, CA DOJ, CalMatters)",
+      "source_url": "Direct HTTPS URL to official court docket, CA legislature site, or verified article"
+    }
+  ]
+}
 `;
 
   const payload = {
-    contents: [{
-      parts: [{ text: prompt }]
-    }],
-    tools: [{
-      googleSearch: {} // Live Google Search Grounding
-    }],
-    generationConfig: {
-      temperature: 0.1 // Low temperature for factual precision (no responseMimeType tool conflict)
+    model: GEMINI_MODEL,
+    store: false,
+    input: prompt,
+    tools: [{ type: 'google_search' }],
+    response_format: {
+      type: 'text',
+      mime_type: 'application/json',
+      schema: NEWS_RESPONSE_SCHEMA
     }
   };
 
   try {
-    const response = await fetch(API_ENDPOINT, {
+    const response = await fetch(INTERACTIONS_ENDPOINT, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        'x-goog-api-key': GEMINI_API_KEY,
+        'Api-Revision': INTERACTIONS_API_REVISION
+      },
       body: JSON.stringify(payload)
     });
 
@@ -364,33 +451,20 @@ Follow this exact schema:
     }
 
     const result = await response.json();
-    const candidate = result.candidates?.[0];
-
-    if (!candidate) {
-      console.error('Full Gemini API response:', JSON.stringify(result, null, 2));
-      throw new Error('No candidate returned from Gemini API.');
-    }
-
-    const parts = candidate.content?.parts || [];
-    const rawContent = parts.map(p => p.text || '').join('').trim();
+    const rawContent = extractInteractionText(result);
 
     if (!rawContent) {
-      console.error('Empty candidate received:', JSON.stringify(candidate, null, 2));
-      throw new Error(`Empty response received from Gemini (finishReason: ${candidate.finishReason || 'UNKNOWN'}).`);
+      console.error('Empty interaction response received:', JSON.stringify(result, null, 2));
+      throw new Error(`Empty response received from Gemini (status: ${result.status || 'UNKNOWN'}).`);
     }
 
-    let cleanJsonText = rawContent;
-    const jsonMatch = rawContent.match(/\[\s*\{[\s\S]*\}\s*\]/);
-    if (jsonMatch) {
-      cleanJsonText = jsonMatch[0];
-    } else {
-      cleanJsonText = cleanJsonText
-        .replace(/^```(?:json)?\s*/i, '')
-        .replace(/\s*```$/i, '')
-        .trim();
-    }
+    const cleanJsonText = rawContent
+      .replace(/^```(?:json)?\s*/i, '')
+      .replace(/\s*```$/i, '')
+      .trim();
 
-    const incomingItems = JSON.parse(cleanJsonText);
+    const parsed = JSON.parse(cleanJsonText);
+    const incomingItems = Array.isArray(parsed) ? parsed : parsed?.items;
 
     if (!Array.isArray(incomingItems) || incomingItems.length === 0) {
       throw new Error('Response was not a valid non-empty array of news items.');
@@ -481,6 +555,8 @@ Follow this exact schema:
 }
 
 module.exports = {
+  NEWS_RESPONSE_SCHEMA,
+  extractInteractionText,
   isDuplicateItem,
   scoreItemQuality,
   sanitizeHttpUrl,
