@@ -1,7 +1,20 @@
 {
-  "last_updated": "2026-12-19T05:35:44.488Z",
-  "updated_formatted": "December 18, 2026 • 9:35 PM PST",
+  "last_updated": "2026-12-26T06:27:22.347Z",
+  "updated_formatted": "December 25, 2026 • 10:27 PM PST",
   "items": [
+    {
+      "id": "scotus-grants-cert-davenport-large-capacity-magazines-2026",
+      "date": "2026-12-16",
+      "category": "Court Ruling",
+      "badge_status": "Pending Review",
+      "badge_color": "amber",
+      "headline": "U.S. Supreme Court Grants Review on Large-Capacity Magazine Bans in Case Directly Affecting California",
+      "statute_or_case": "Davenport v. Association of New Jersey Rifle and Pistol Clubs, No. 26-452; Cal. Penal Code § 32310",
+      "summary": "On December 16, 2026, the U.S. Supreme Court granted certiorari in Davenport v. Association of New Jersey Rifle and Pistol Clubs, No. 26-452, limited to whether the Second and Fourteenth Amendments prohibit state restrictions on large-capacity magazines holding more than 10 rounds. The Court's decision will resolve the federal circuit split governing restrictions like California's ban under Penal Code § 32310 while the related California petition in Duncan v. Bonta remains pending.",
+      "community_takeaway": "California's 10-round magazine restriction remains fully in effect during Supreme Court briefing and deliberation; do not buy, import, or build magazines exceeding 10 rounds unless and until a binding court order changes the law.",
+      "source_name": "Supreme Court of the United States",
+      "source_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG7G8Tdtuj6fxeFWU2Tcb4G_ui9ihNPXMpycphULl6gDNU_GBBSNQ8kAiUfGKMLcxrPkSuU1PiS2BsqSg-nE3fObp_VZp_-vrGwVHZr8a1vELCN2ngu2bgGcl-Zw8wcznTGvYsi"
+    },
     {
       "id": "ninth-circuit-sanchez-bonta-suppressor-ruling",
       "date": "2026-12-11",
@@ -29,6 +42,19 @@
       "source_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHVFOgnlKlgmKQodKkDyVv1BiarraBmDNjqbhOWz-yxPYCx_ipq2IpyravqTUPMsfiYB9xdXRHdPkWtOmmbiVHb7i0O5pj5KOButdBpapxtal3fqCmIdfz7AWs531zMOyGAyoLe1goRnSp2_Sf634Ok-N8NSCjWopWJrw=="
     },
     {
+      "id": "sfgate-san-mateo-county-december-gun-buyback-2026",
+      "date": "2026-12-05",
+      "category": "Community Safety",
+      "badge_status": "In Effect",
+      "badge_color": "emerald",
+      "headline": "San Mateo County Anonymous Gun Buyback Collects 196 Firearms and Distributes Free Gun Locks",
+      "statute_or_case": "San Mateo County Measure K Safe Disposal & Buyback Program",
+      "summary": "On December 5, 2026, SFGATE and Bay City News reported that the San Mateo County Sheriff's Office and partner Peninsula police departments collected 196 firearms—including eight assault weapons and an unserialized ghost gun—at an anonymous buyback event in San Carlos funded by Measure K. Payouts ranged from $50 to $200 per firearm slated for safe destruction, and grassroots group Citizens for a San Mateo County Gun Buyback distributed free gun locks to attendees.",
+      "community_takeaway": "Households with unwanted, inherited, or unsecured firearms can use county buybacks for lawful, no-questions-asked disposal and pick up free cable locks to comply with California's safe storage mandates.",
+      "source_name": "SFGATE",
+      "source_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFlzLqtvLZJ17kMkiHn6nbXQq0umMO3xDekx_IlLOGei-MPzl-P4h8Oo_ftw3WZxE6cEpXyOTOE0URHw-wLBEj7rVh3N2WPpBmHpFSUrHwIz4j7LDbuO4WMGwRES58eKha4G5HoffNt0XwD2TNmpMHf9KngPxPZkBFtNA09NrqWxd728Dl7Lx4vBdTbCt7_1w3filuCCif-Po-h9_P6"
+    },
+    {
       "id": "calmatters-retail-compliance-assault-weapons-ban-2026",
       "date": "2026-12-04",
       "category": "State News",
@@ -53,6 +79,19 @@
       "community_takeaway": "First-time buyers and owners must keep semiautomatic centerfire rifles in strict compliance with current California featureless or fixed-magazine configurations, as no changes to state law occur until the Supreme Court issues a final mandate.",
       "source_name": "The Sun-Reporter",
       "source_url": "https://thesunreporter.com/supreme-court-appears-divided-on-assault-weapons-bans-with-california-watching/"
+    },
+    {
+      "id": "ca-doj-firearm-ownership-reporting-fees-finalized-2026",
+      "date": "2026-12-01",
+      "category": "CA DOJ Notice",
+      "badge_status": "Regulatory Notice",
+      "badge_color": "blue",
+      "headline": "California Approves Final CA DOJ Regulations Increasing Firearm Ownership Self-Reporting Fees",
+      "statute_or_case": "OAL File No. 2026-1015-02; 11 CCR §§ 4002, 4045.1, 5478; AB 3064 (Stats. 2024, Ch. 540); Cal. Penal Code § 28230",
+      "summary": "On December 1, 2026, the Office of Administrative Law approved and filed finalized California Department of Justice regulations implementing AB 3064, published in the California Regulatory Notice Register on December 11, 2026. Effective April 1, 2027, the rule increases firearm self-reporting form fees from $19 to $31, adds a $5 processing fee for each subsequent firearm listed on the same form, and updates related reporting forms.",
+      "community_takeaway": "New California residents and families filing Firearm Ownership Reports (such as Form BOF 4010A) will still pay $19 until April 1, 2027; budget for the $31 base fee plus $5 per additional firearm if filing on or after that date.",
+      "source_name": "California Department of Justice",
+      "source_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEeW8cAvcnF7cww-vuRCXyK3shGNJe-brdOeKIyhmtB6FmFAUW2iSgMRp1eT6h-lNsy8MCep16Sk0_TrlTBrQ6TkuKKaXOfwvv3J6Jimr1SCxll2ahMNhKOsQxy"
     },
     {
       "id": "ca-doj-bof-dros-dmv-mismatch-emergency-rulemaking-2026",
@@ -118,6 +157,19 @@
       "community_takeaway": "Permit holders should understand that issuing authorities cannot revoke or deny CCW licenses based solely on lawful group affiliations or unguided subjective criteria under post-Bruen standards.",
       "source_name": "U.S. Court of Appeals for the Ninth Circuit",
       "source_url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/20/25-291.pdf"
+    },
+    {
+      "id": "calmatters-the-trace-ca-doj-corrected-crime-gun-data-2026",
+      "date": "2026-11-18",
+      "category": "State News",
+      "badge_status": "Regulatory Notice",
+      "badge_color": "purple",
+      "headline": "CalMatters and The Trace Update Investigation After CA DOJ Corrects Crime Gun Dealer Trace Data",
+      "statute_or_case": "Cal. Penal Code § 26800 et seq. (Dealer Compliance & Trace Data Reporting); CA DOJ Firearm Trace Disclosures",
+      "summary": "On November 18, 2026, CalMatters updated an investigative report by The Trace after the California Department of Justice issued corrected crime-gun trace data acknowledging it had previously underestimated traces linked to top dealers in major California cities. The revised dataset counts 4,127 crime guns traced to those top dealers—nearly a 300% increase—with the Turner's Outdoorsman chain accounting for 1,560 traces (38%), nearly double its previously reported share.",
+      "community_takeaway": "Always store firearms securely to prevent theft and never purchase a firearm on behalf of another person, as straw purchases and unreported thefts drive illegal diversion; maintain personal records of every serialized transfer and report any loss or theft promptly as required by state law.",
+      "source_name": "CalMatters",
+      "source_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEv1VX0zvZrQm0c_v3KTsmNHRAQw2tmfM7c9_LxmpLIttVzsFZgc0cGIG80KOY3nToNpU3jR5Wa_dnaQ_pK6uNZkOdIBnj8Arz7dhF_eD2d5RYua9ENe67ozPESIk6lzSdgj4M44z-bjH1Z33WcNbhLG-eOFjvSbAvBK4wTtWu9XFA="
     },
     {
       "id": "california-less-lethal-pepper-projectile-launcher-suit",
