@@ -1,20 +1,20 @@
 {
-  "last_updated": "2026-12-26T06:27:22.347Z",
-  "updated_formatted": "December 25, 2026 • 10:27 PM PST",
-  "total_count": 63,
+  "last_updated": "2027-01-02T06:56:18.740Z",
+  "updated_formatted": "January 1, 2027 • 10:56 PM PST",
+  "total_count": 67,
   "items": [
     {
-      "id": "scotus-grants-cert-davenport-large-capacity-magazines-2026",
-      "date": "2026-12-16",
-      "category": "Court Ruling",
-      "badge_status": "Pending Review",
-      "badge_color": "amber",
-      "headline": "U.S. Supreme Court Grants Review on Large-Capacity Magazine Bans in Case Directly Affecting California",
-      "statute_or_case": "Davenport v. Association of New Jersey Rifle and Pistol Clubs, No. 26-452; Cal. Penal Code § 32310",
-      "summary": "On December 16, 2026, the U.S. Supreme Court granted certiorari in Davenport v. Association of New Jersey Rifle and Pistol Clubs, No. 26-452, limited to whether the Second and Fourteenth Amendments prohibit state restrictions on large-capacity magazines holding more than 10 rounds. The Court's decision will resolve the federal circuit split governing restrictions like California's ban under Penal Code § 32310 while the related California petition in Duncan v. Bonta remains pending.",
-      "community_takeaway": "California's 10-round magazine restriction remains fully in effect during Supreme Court briefing and deliberation; do not buy, import, or build magazines exceeding 10 rounds unless and until a binding court order changes the law.",
-      "source_name": "Supreme Court of the United States",
-      "source_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG7G8Tdtuj6fxeFWU2Tcb4G_ui9ihNPXMpycphULl6gDNU_GBBSNQ8kAiUfGKMLcxrPkSuU1PiS2BsqSg-nE3fObp_VZp_-vrGwVHZr8a1vELCN2ngu2bgGcl-Zw8wcznTGvYsi"
+      "id": "ca-doj-2026-dle-21-ab1948-ccw-duration",
+      "date": "2026-12-30",
+      "category": "CA DOJ Notice",
+      "badge_status": "Regulatory Notice",
+      "badge_color": "purple",
+      "headline": "CA DOJ Issues CCW Guidance on Three-Year Permit Terms and Lower Judicial License Fees",
+      "statute_or_case": "Information Bulletin No. 2026-DLE-21; AB 1948 (Stats. 2026, Ch. 44); Cal. Penal Code § 26220(a)",
+      "summary": "The California Department of Justice Division of Law Enforcement issued Information Bulletin No. 2026-DLE-21 advising CCW licensing authorities of changes under AB 1948, including expanding the maximum term of a standard CCW license from two years to three years. The bulletin also confirms that the initial and renewal firearms eligibility fee for Judicial CCW licenses drops from $66 to $44 for a $93 total to align with standard CCW fees, while standard CCW fees remain unchanged.",
+      "community_takeaway": "Existing CCW permit holders should continue following the two-year expiration date printed on their current license, as AB 1948 does not retroactively extend previously issued permits; confirm renewal timelines and fees directly with your local sheriff or police department.",
+      "source_name": "CA DOJ Bureau of Firearms",
+      "source_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGLYQ-kU2cRLFWqawb9Q6A5AAmfHQyg1rlHdCscUhQqsKn41Y1HQBNXWFx3FHiCUMi_s-LsTyN2kmQs40PAXVNpiMrwWGinBCeheicBSpdbmsvRGbz4rVMsd--z2lJXa8xe7OaYSgwXHMgK5Q=="
     }
   ]
 }

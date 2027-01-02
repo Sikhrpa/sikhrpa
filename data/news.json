@@ -1,7 +1,20 @@
 {
-  "last_updated": "2026-12-26T06:27:22.347Z",
-  "updated_formatted": "December 25, 2026 • 10:27 PM PST",
+  "last_updated": "2027-01-02T06:56:18.740Z",
+  "updated_formatted": "January 1, 2027 • 10:56 PM PST",
   "items": [
+    {
+      "id": "ca-doj-2026-dle-21-ab1948-ccw-duration",
+      "date": "2026-12-30",
+      "category": "CA DOJ Notice",
+      "badge_status": "Regulatory Notice",
+      "badge_color": "purple",
+      "headline": "CA DOJ Issues CCW Guidance on Three-Year Permit Terms and Lower Judicial License Fees",
+      "statute_or_case": "Information Bulletin No. 2026-DLE-21; AB 1948 (Stats. 2026, Ch. 44); Cal. Penal Code § 26220(a)",
+      "summary": "The California Department of Justice Division of Law Enforcement issued Information Bulletin No. 2026-DLE-21 advising CCW licensing authorities of changes under AB 1948, including expanding the maximum term of a standard CCW license from two years to three years. The bulletin also confirms that the initial and renewal firearms eligibility fee for Judicial CCW licenses drops from $66 to $44 for a $93 total to align with standard CCW fees, while standard CCW fees remain unchanged.",
+      "community_takeaway": "Existing CCW permit holders should continue following the two-year expiration date printed on their current license, as AB 1948 does not retroactively extend previously issued permits; confirm renewal timelines and fees directly with your local sheriff or police department.",
+      "source_name": "CA DOJ Bureau of Firearms",
+      "source_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGLYQ-kU2cRLFWqawb9Q6A5AAmfHQyg1rlHdCscUhQqsKn41Y1HQBNXWFx3FHiCUMi_s-LsTyN2kmQs40PAXVNpiMrwWGinBCeheicBSpdbmsvRGbz4rVMsd--z2lJXa8xe7OaYSgwXHMgK5Q=="
+    },
     {
       "id": "scotus-grants-cert-davenport-large-capacity-magazines-2026",
       "date": "2026-12-16",
@@ -29,6 +42,19 @@
       "source_url": "https://www.ca9.uscourts.gov/opinions/"
     },
     {
+      "id": "ca-doj-oal-readopts-dmv-id-scanning-rules",
+      "date": "2026-12-09",
+      "category": "CA DOJ Notice",
+      "badge_status": "In Effect",
+      "badge_color": "emerald",
+      "headline": "OAL Approves 90-Day Extension of Emergency Scanning Rules for Redesigned California IDs",
+      "statute_or_case": "11 CCR §§ 4045.2, 4282, 4283, 4285; Cal. Penal Code § 28180",
+      "summary": "Following the California Department of Justice's November emergency rulemaking proposal, the Office of Administrative Law approved a 90-day readoption of regulations allowing dealers and ammunition vendors to use scanning devices on redesigned DMV driver's licenses and ID cards issued without magnetic strips. The emergency rules are extended through March 23, 2027, while the Department proceeds with regular rulemaking to adopt the scanning requirements permanently.",
+      "community_takeaway": "If your California driver's license or ID card was issued in September 2025 or later, verify with your licensed dealer or ammunition vendor that their scanner supports the redesigned card format before starting a purchase or background check.",
+      "source_name": "CA DOJ Bureau of Firearms",
+      "source_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHJ0Iab2Ihejb9oXMpQvwKFOTFC24rYkN87nbjD2ZriUoCkBuYSdaqZBx08JpVLWdHcon9B7B7iX2AQIvudt-k5v8dF1Zzwyal1neMxWpY4HoyapjvJ6piF1gGx1TVDHFPx"
+    },
+    {
       "id": "ninth-circuit-en-banc-baird-bonta-open-carry",
       "date": "2026-12-08",
       "category": "Court Ruling",
@@ -40,6 +66,19 @@
       "community_takeaway": "California firearm owners must remember that open carry remains strictly prohibited in all urban and suburban jurisdictions; lawful public self-defense requires obtaining a state-approved Concealed Carry Weapon (CCW) license.",
       "source_name": "U.S. Court of Appeals for the Ninth Circuit",
       "source_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHVFOgnlKlgmKQodKkDyVv1BiarraBmDNjqbhOWz-yxPYCx_ipq2IpyravqTUPMsfiYB9xdXRHdPkWtOmmbiVHb7i0O5pj5KOButdBpapxtal3fqCmIdfz7AWs531zMOyGAyoLe1goRnSp2_Sf634Ok-N8NSCjWopWJrw=="
+    },
+    {
+      "id": "sf-united-playaz-15th-annual-gun-buyback",
+      "date": "2026-12-05",
+      "category": "Community Safety",
+      "badge_status": "Active",
+      "badge_color": "blue",
+      "headline": "San Francisco Nonprofit United Playaz Holds 15th Annual Gun Buyback With SFPD",
+      "statute_or_case": "San Francisco Community Gun Buyback & Safe Disposal Initiative",
+      "summary": "KTVU FOX 2 covered the 15th annual anonymous gun buyback hosted by violence-prevention nonprofit United Playaz in San Francisco's SoMa neighborhood on December 5, 2026, in partnership with the San Francisco Police Department. The no-questions-asked event offered $100 for handguns and $200 for assault weapons, with all surrendered firearms slated for disassembly and permanent destruction.",
+      "community_takeaway": "Households wishing to surrender unwanted or inherited firearms can use law-enforcement-partnered anonymous buybacks or drop-off events, and should always transport firearms unloaded inside a locked container or vehicle trunk rather than unsecured in the cabin.",
+      "source_name": "KTVU FOX 2",
+      "source_url": "https://www.ktvu.com/video/fmc-bre75n0ripq37pm9"
     },
     {
       "id": "sfgate-san-mateo-county-december-gun-buyback-2026",
@@ -144,6 +183,19 @@
       "community_takeaway": "While federal appellate and Supreme Court proceedings may alter firearms classifications in the future, gun owners must continue adhering strictly to current California assault weapon definitions and compliance guidelines.",
       "source_name": "Daily Journal",
       "source_url": "https://www.dailyjournal.com/articles/388273-supreme-court-gun-cases-could-reshape-california-firearms-limits"
+    },
+    {
+      "id": "oakland-guns-to-gardens-record-buyback",
+      "date": "2026-11-23",
+      "category": "Community Safety",
+      "badge_status": "Active",
+      "badge_color": "blue",
+      "headline": "East Oakland Guns to Gardens Buyback Collects Record 216 Firearms and Ghost Gun Kits",
+      "statute_or_case": "Oakland Police Department Guns to Gardens Program",
+      "summary": "Post News Group reported that the Oakland Police Department and community partners collected a record 216 firearms during the East Oakland Guns to Gardens buyback, exceeding the city's previous 2022 high of more than 130 weapons. Funded by a faith-based coalition, the Kaiser Foundation, and local partners, the event distributed $18,000 in gift cards and collected pistols, assault weapons, and ghost gun kits to be repurposed into garden tools.",
+      "community_takeaway": "Families keeping firearms at home should review California's residential safe storage rules and use DOJ-certified safes or locking devices to prevent unauthorized access by children or visitors, while using authorized disposal or temporary storage programs during family transitions.",
+      "source_name": "Post News Group",
+      "source_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG1upv8M7CwhBB2ZXKrj1uiqApg9E-V7x7bfny6gTjwBBpvGXss-1L9f9GCaiT6d9Fjik7HKUgWgi3ZKqxik4BwX0UsGnyqhf11RrgSACZrtr9iocuimp2L-fG13Nr8uJzhSpUQrGE5g5i64_WWLzcSNgDUkuF-bJYk60iWJE0pnqcECfw5xcT0Lfyf8GJgWvl_KhLqAcjL"
     },
     {
       "id": "ninth-circuit-shilling-v-san-diego-ccw-revocation",
